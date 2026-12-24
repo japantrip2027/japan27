@@ -204,7 +204,7 @@ header {
     const tripData = [
       {
         day: "Day 1",
-        title: "29 January (Friday)",
+        title: "TOKYO (29 January - Friday)",
         weather: "9–10°C / 1–4°C",
         prayers: "Subuh ~05:16 · Syuruk ~06:43 · Zohor ~11:54 · Asar ~14:44 · Maghrib ~17:06 · Isyak ~18:28",
         lunch: "Asakusa Sushi Ken",
@@ -418,7 +418,7 @@ header {
       },
       {
         day: "Day 2",
-        title: "30 January (Saturday)",
+        title: "TOKYO (30 January - Saturday)",
         weather: "9–10°C / 1–3°C",
         prayers: "Subuh ~05:15 · Syuruk ~06:42 · Zohor ~11:54 · Asar ~14:45 · Maghrib ~17:07 · Isyak ~18:29",
         lunch: "Tendon Itsuki Ginza",
@@ -496,6 +496,11 @@ header {
                   stores:[]
                 },
                 {
+                  name:"GU",
+                  description:"",
+                  stores:[]
+                },
+                {
                   name:"Tsuboyaki-imo",
                   description:"sweet potatoes roasted in traditional clay pots",
                   stores:[
@@ -526,7 +531,49 @@ header {
                     ]
                   }
                 ]
-              }
+              },
+              {
+                name:"Asakusa Umegen",
+                description:"a historic, handmade wagashi shop serving classic Japanese sweets, such as kintsuba (azuki-bean confection), anko-maki (rolled pancake with red bean paste), aburi-imo (flame-seared/toasted sweet potato), ogura kinka, imo amanatto, mitarashi grilled mochi, and ishigoromo",
+                stores:[
+                    {
+                    name: "6-variety assortment bag",
+                    items: [
+                      { name: "kintsuba, anko-maki, aburi-imo, ogura kinka, imo amanatto, mitarashi grilled mochi, ishigoromo", price: "¥1,000" }
+                    ]
+                  }
+                ]
+             },
+             {
+              name:"Nakamise-dori",
+              description:"enters through Kaminarimon Gate",
+              stores:[]
+            },
+            {
+              name:"Senso-ji",
+              description:"",
+              stores:[]
+            },
+            {
+              name: "SALAM OMIYAGE ASAKUSA",
+              description: "souvenir shop selling a wide variety of halal products",
+              stores: []
+            },
+            {
+              name: "HALAL-YA ASAKUSA",
+              description: "souvenir shop selling curated halal products",
+              stores: []
+            },
+            {
+              name: "Asakusa Culture Tourist Information Center",
+              description: "photo spot at their observation deck + stamp",
+              stores: []
+            },
+            {
+              name:"Ginza Karen",
+              description:"a store selling Legato bags",
+              stores:[]
+            } 
             ],
             extras: ["Matcha stop placeholder — add your picks here!"]
         }
@@ -534,7 +581,7 @@ header {
       },
       {
         day: "Day 3",
-        title: "31 January (Sunday)",
+        title: "TOKYO (31 January - Sunday)",
         weather: "9–10°C / 1–3°C",
         prayers: "Subuh ~05:15 · Syuruk ~06:41 · Zohor ~11:54 · Asar ~14:45 · Maghrib ~17:08 · Isyak ~18:29",
         lunch: "Halal Wagyu Stall",
@@ -642,8 +689,52 @@ header {
           ]
         }
     ]
-    }
-    ];
+    },
+    {
+      day: "Day 4",
+        title: "YAMANASHI (1 February - Monday)",
+        weather: "4–6°C / -4–-7°C",
+        prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
+        lunch: "mama masak",
+        districts: 
+        [
+          {
+            name: "Fujiyoshida",
+            overview: "independent municipality, home to Shimoyoshida, Gekkōji, Fuji-Q Highland",
+            transport: 
+              {
+                summary: "Oedo Line: Kuramae (platform 2) → Yoyogi (Platform 2) (~34 mins)",
+                trainTimes: []
+              },
+            stops: [
+              {
+                name:"Shimoyoshida/Gekkōji",
+                description:"Shimoyoshida (train station) / Gekkōji (airbnb, train station)",
+                stores:[
+                  {name:"", price:""}
+                ]
+              },
+            ]
+          },
+          {
+            name:"Fujikawaguchiko, Minamitsuru",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+              {
+                summary:"",
+                trainTimes:[]
+              },
+            stops:[
+              {
+                name:"Fujikawaguchiko Masjid",
+                description:"",
+                stores:[]
+              }
+            ]
+          }
+        ]
+  }
+];
 
     // === APP STATE ===
     let currentDayIdx = 0;
@@ -722,18 +813,17 @@ header {
           <h2>${stop.name}</h2>
           <div class="info-box" style="margin-top:8px;">${stop.description}</div>
           <div class="section-title">Stores / What to Buy</div>
-          ${stop.stores.length ? stop.stores.map(s => `
+          ${(stop.stores || []).length ? (stop.stores || []).map(s =>`
             <div class="card card-static">
               <h3>${s.name}</h3>
-              ${s.items.map(it => `
+              ${(s.items || []).map(it => `
                 <div class="item-row">
                   <span>${it.name}</span>
                   <span class="price">${it.price}</span>
                 </div>
               `).join("")}
             </div>
-          `).join("") : `<p style="font-size:13px;color:#64748b;">No stores added yet.</p>`}
-        `;
+          `).join("") : `<div class="info-box">No store recommendations added yet.</div>`}`;
         return;
       }
 
@@ -755,20 +845,20 @@ header {
               Station/Platform
             </button>
             <button class="subtab ${districtTab === "times" ? "active" : ""}" onclick="districtTab='times'; render();">
-              Train Schedule (${transport.trainTimes.length})
+              Train Schedule (${(transport.trainTimes || []).length})
             </button>
           </div>
 
           ${districtTab === "times" ? `
             <div class="card card-static">
-              ${transport.trainTimes.length ? transport.trainTimes.map(t => `
+              ${(transport.trainTimes || []).length ? (transport.trainTimes || []).map(t => `
                 <div class="time-row">
                   <div>
                     <div class="time-pair">${t.depart} → ${t.arrive}</div>
                     ${t.note ? `<div class="time-note">${t.note}</div>` : ""}
                   </div>
                 </div>
-              `).join("") : `<p style="font-size:13px;color:#64748b;">No train times added yet.</p>`}
+              `).join("") : `<div class="info-box">No train times added yet.</div>`}
             </div>
           ` : `
             <div class="info-box">${transport.summary || "Add transit notes here."}</div>
