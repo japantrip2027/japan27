@@ -289,12 +289,15 @@ header {
                   }
                 ]
             },
+             {
+              name:"Nakamise-dori",
+              description:"enters through Kaminarimon Gate",
+              stores:[]
+            },
             {
-                name: "Asakusa Culture Tourist Information Center",
-                description: "photo spot at their observation deck + stamp",
-                stores: [
-
-                ]
+              name:"Senso-ji",
+              description:"",
+              stores:[]
             },
             {
                 name: "SALAM OMIYAGE ASAKUSA",
@@ -306,6 +309,13 @@ header {
             {
                 name: "HALAL-YA ASAKUSA",
                 description: "souvenir shop selling curated halal products",
+                stores: [
+
+                ]
+            },
+            {
+                name: "Asakusa Culture Tourist Information Center",
+                description: "photo spot at their observation deck + stamp",
                 stores: [
 
                 ]
@@ -333,6 +343,18 @@ header {
                 ]
             },
             stops: [
+                {
+                  name:"Supermarket",
+                  description:"fresh produce, cooking essentials",
+                  stores:[
+                    {
+                      name:"Summit Ryogoku Ishiwara Store",
+                      items:[
+                        {name:"", price:""}
+                      ]
+                    }
+                  ]
+                },
                 {
                     name: "Nakamura Tea Life Store",
                     description: "a family-run organic Japanese tea shop serving as the direct-sale outpost for a Shizuoka tea farm that has grown tea since 1919",
@@ -403,8 +425,12 @@ header {
         districts: [
         {
             name: "Ginza",
-            description: "Asakusa Line: Kuramae → Higashi-ginza (~25 mins) OR Ginza Line: Asakusa → Ginza (~30 mins)",
-            stores: [
+            overview: "",
+            transport: {
+                summary: "Asakusa Line: Kuramae → Higashi-ginza (~25 mins) OR Ginza Line: Asakusa → Ginza (~30 mins)",
+                trainTimes: []
+            },
+            stops: [
                 {
                     name:"Lunch + Prayer",
                     description:"",
@@ -414,34 +440,209 @@ header {
                             items:[
                                 {name: "halal tempura", price:"¥1,400–¥1,800"}
                             ]
+                        },
+                        {
+                            name:"Matsuya Ginza",
+                            items:[
+                                {name:"prayer room is located on the rooftop", price:"N/A"}
+                            ]
                         }
                     ]
+                },
+                {
+                    name:"Ginza Loft",
+                    description:"",
+                    stores:[]
+                },
+                {
+                  name:"MUJI Ginza",
+                  description:"MUJI flagship store",
+                  stores:[]
+                },
+                {
+                  name:"Feiler Ginza",
+                  description:"handkerchief",
+                  stores:[]
+                },
+                {
+                  name:"Seiko House Ginza",
+                  description:"",
+                  stores:[
+                    {
+                      name:"Seiko Dream House",
+                      items:[]
+                    },
+                    {
+                      name:"Seiko Clock Tower",
+                      items:[]
+                    }
+                  ]
+                },
+                {
+                  name:"GINZA 6",
+                  description:"a shopping mall",
+                  stores:[
+                    {
+                      name:"Tsutaya Books",
+                      items:[
+                        {name:"J-scent perfumes", price:"¥4,500–¥5,000"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  name:"UNIQLO",
+                  description:"UNIQLO flagship store",
+                  stores:[]
+                },
+                {
+                  name:"Tsuboyaki-imo",
+                  description:"sweet potatoes roasted in traditional clay pots",
+                  stores:[
+                    {name:"", price:"¥1,200 (whole), ¥650 (half)"}
+                  ]
                 }
             ],
-            extras: ["Add Ginza stops & recommendations here"]
+            extras: [""]
           },  
         {
             name: "Asakusa",
-            howToGetThere: "Short walk or 1 stop from Kuramae",
+            overview: "Old Tokyo shitamachi atmosphere around Senso-ji, Nakamise-dori",
+            transport: {
+                summary: "Ginza Line: Asakusa → Ginza (~30 mins)",
+                trainTimes: [
+                    { depart: "", arrive: "", note: ""}
+                ]
+            },
             stops: [
               {
                 name: "Kappabashi Kitchen Town",
                 description: "Shopping street (shotengai) for Japanese knives, ceramics, and kitchenware",
                 stores: [
                   {
-                    name: "Knife & Tool Shops",
+                    name: "",
                     items: [
-                      { name: "Kitchen knife", price: "¥12,000–¥25,000" },
-                      { name: "Peeler / small tools", price: "¥800–¥2,500" }
+                      { name: "", price: "" }
                     ]
                   }
                 ]
               }
             ],
             extras: ["Matcha stop placeholder — add your picks here!"]
-          }
+        }
         ]
-      }
+      },
+      {
+        day: "Day 3",
+        title: "31 January (Sunday)",
+        weather: "9–10°C / 1–3°C",
+        prayers: "Subuh ~05:15 · Syuruk ~06:41 · Zohor ~11:54 · Asar ~14:45 · Maghrib ~17:08 · Isyak ~18:29",
+        lunch: "Halal Wagyu Stall",
+        districts: [
+        {
+            name: "Yoyogi",
+            overview: "",
+            transport: {
+                summary: "Oedo Line: Kuramae (platform 2) → Yoyogi (Platform 2) (~34 mins)",
+                trainTimes: []
+            },
+            stops: [
+              {
+                name:"Meiji Jingu",
+                description:"walk through the park from Kitasando torii → Nino torii → Sanno torii → Meiji Jingu → Ichino torii for ~1hr",
+                stores:[]
+              }
+            ]
+        },
+        {
+          name:"Harajuku/Omotensandō",
+          overview:"",
+          transport:{
+            summary:"walk along Takeshita Street towards Omotensandō",
+            trainTimes:[]
+          },
+          stops:[
+            {
+              name:"LUKE'S LOBSTER 原宿エアストリーム",
+              description:"lobster rolls; 10:00-21:00",
+              stores:[
+                {name:"", price:"¥1,950 (small), ¥2,980 (light), ¥4,470 (regular)"}
+              ]
+            },
+            {
+              name:"The Matcha Tokyo",
+              description:"matcha; 11:00-18:50",
+              stores:[]
+            },
+            {
+              name:"Imabari Towel Minami Aoyama Store",
+              description:"on the 2nd floor of FROM-1st building; 10:30-19:00",
+              stores:[]
+            }
+          ]
+        },
+        {
+          name:"Shibuya",
+          overview:"",
+          transport:{
+            summary:"Yamanote Line: Harajuku (Platform 1) → Shibuya (Platform 2) OR Walking from the entrance of Takeshita Street (23min 1.7km) OR Hanzomon/Ginza Line: Omotesandō → Shibuya OR Walk from Imabari Towel (23min 1.7km)",
+            trainTimes:[]
+          },
+          stops:[
+            {
+              name:"Shibuya Scramble Square",
+              description:"",
+              stores:[
+                {name:"Shibuya Sky", price:""},
+                {name:"Nakagawa Masashichi Shoten", price:""}
+              ]
+            },
+            {
+              name:"Lunch + Prayer",
+              description:"wagyu burger; prayer room at level 3",
+              stores:[
+                {name:"HALAL WAGYU BURGER & SKEWER SHIBUYA STALL", price:"¥1,400–¥3,500"}
+              ]
+            }
+          ]
+        },
+        {
+          name:"Shinjuku",
+          overview:"",
+          transport:{
+            summary:"Fukutoshin Line: Shibuya (Platform 5/6) → Shinjuku-sanchome (Platform 4)",
+            trainTimes:[]
+          },
+          stops:[
+            {
+              name:"Sekaido Shinjuku",
+              description:"stationery/painting supply store",
+              stores:[]
+            },
+            {
+              name:"Isetan Shinjuku",
+              description:"",
+              stores:[]
+            },
+            {
+              name:"Beams Japan",
+              description:"",
+              stores:[]
+            },
+            {
+              name:"BicCamera Shinjuku Station East Store",
+              description:"Seiko watches",
+              stores:[]
+            },
+            {
+              name:"Okadaya",
+              description:"embroidery/knitting/crochet/etc supply store",
+              stores:[]
+            }
+          ]
+        }
+    ]
+    }
     ];
 
     // === APP STATE ===
