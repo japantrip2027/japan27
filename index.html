@@ -216,23 +216,23 @@ header {
             overview: "Narita Airport Terminal 2･3 Station",
             transport: 
             {
-                summary: "Keisei Narita Skyaccess / Toei-Asakusa Line: Narita Airport Terminal 2･3 Station → Asakusa: Platform 1",
-                trainTimes: 
-                [
-                    { depart: "10:06", arrive: "11:01", note: ""},
-                    { depart: "10:44", arrive: "11:40", note: ""},
-                    { depart: "11:27", arrive: "12:20", note: ""},
-                    { depart: "11:52", arrive: "13:00", note: ""}
-                ]
+              summary: "Keisei Narita Skyaccess / Toei-Asakusa Line: Narita Airport Terminal 2･3 Station → Asakusa: Platform 1",
+              trainTimes: 
+              [
+                { depart: "10:06", arrive: "11:01", note: ""},
+                { depart: "10:44", arrive: "11:40", note: ""},
+                { depart: "11:27", arrive: "12:20", note: ""},
+                { depart: "11:52", arrive: "13:00", note: ""}
+              ]
             },
             stops: [],
             mapImage: "images/NRT-asakusa.jpg",
             mapCaption: "NRT to Asakusa",
             extras: 
-              [
-                "Check where to get the Child Welcome Suica",
-                "Pick up Child Welcome Suica at Narita Airport (with passport)"
-              ]
+            [
+              "Check where to get the Child Welcome Suica",
+              "Pick up Child Welcome Suica at Narita Airport (with passport)"
+            ]
           },
           {
             name: "Asakusa",
@@ -423,7 +423,7 @@ header {
                   },
                   {
                     src:"images/pain-relief-point-patches.jpg",
-                    caption:`1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints`,
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
                   }
                 ], 
                 extras: ["Pick up Child Welcome Suica at Narita Airport (with passport)"]
@@ -742,7 +742,7 @@ header {
                   },
                   {
                     src:"images/pain-relief-point-patches.jpg",
-                    caption:`1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints`,
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
                   }
                 ], 
                 extras: ["list down nak beli apa"]
@@ -833,7 +833,7 @@ header {
                   },
                   {
                     src:"images/pain-relief-point-patches.jpg",
-                    caption:`1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints`,
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
                   }
                 ], 
                 extras: ["list down nak beli apa"]
@@ -1087,52 +1087,194 @@ header {
       {
         day: "Day 4",
         title: "YAMANASHI (1 February - Monday)",
-        weather: "4–6°C / -4–-7°C",
+        weather: "4–6°C / -4– -7°C",
         prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
         lunch: "mama masak",
         districts: 
         [
           {
-            name: "Fujiyoshida",
-            overview: "independent municipality, home to Shimoyoshida, Gekkōji, Fuji-Q Highland",
-            transport: 
-            {
-              summary: "09:00 - ALTERNA Kuramae → Exit A6 (elevator entrance to Oedo Line side) → Toei Oedo Line, Kuramae Station<br><br>Oedo Line: Kuramae Station → Shinjuku Station (25min)<br><br>Oedo Line (underground) → follow signs for JR Shinjuku Station (South/West Exit) → use elevator up to Plaform 9 & 10 for Fuji Excursion Limited Express<br><br>10:30 - Fuji Excursion 15 Limited Express: Shinjuku (10:30) → Shimoyoshida (12:11)",
-              trainTimes:
-              [
-                { depart: "10:30", arrive: "12:11", note: "1hr 41mins"}
-              ]
-            },
-            stops: 
-            [
-              {
-                name:"Shimoyoshida/Gekkōji",
-                description:"Shimoyoshida (train station) / Gekkōji (airbnb, train station)",
-                stores:
-                [
-                  {name:"", price:""}
-                ]
-              },
-            ]
-          },
-          {
             name:"Fujikawaguchiko, Minamitsuru",
             overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
             transport:
               {
-                summary:"",
-                trainTimes:[]
+                summary:"09:00 - ALTERNA Kuramae → Exit A6 (elevator entrance to Oedo Line side) → Toei Oedo Line, Kuramae Station<br><br>Oedo Line: Kuramae Station → Shinjuku Station (25min)<br><br>Oedo Line (underground) → follow signs for JR Shinjuku Station (South/West Exit) → use elevator up to Plaform 9 & 10 for Fuji Excursion Limited Express<br><br>10:30 - Fuji Excursion 15 Limited Express: Shinjuku (10:30) → Shimoyoshida (12:11)",
+                trainTimes:
+                [
+                  {depart: "10:30", arrive: "12:11", note: "1hr 41mins"}
+                ]
               },
             stops:
             [
               {
                 name:"Fujikawaguchiko Masjid",
-                description:"",
+                description:"Walk 1.6km for 21min OR ride the Red Line Bus which stops every 15min, ¥180 - 7min ride",
+                stores:[]
+              },
+              {
+                name:"Kawaguchiko-ohashi Bridge",
+                description:"Cross the bridge (~1km) to for a Mt. Fuji view across Lake Kawaguchi<br><br>rent a bike (regular or electric) from bike rental stores around the masjid area OR walk"
+              },
+              {
+                name:"LAWSON",
+                description:"for the iconic LAWSON-Mt Fuji view",
+                stores:
+                [
+                  {name:"LAWSON Kawaguchiko Station"},
+                  {name:"LAWSON Lake Kawaguchi Ohashi"}
+                ]
+              }
+            ]
+          },
+          {
+            name: "Fujiyoshida",
+            overview: "independent municipality, home to Shimoyoshida, Gekkōji, Fuji-Q Highland",
+            transport: 
+            {
+              summary: "Fujikyuko Line: Kawaguchiko → Gekkōji",
+              trainTimes:
+              [
+                {depart: "16:28", arrive: "16:39", note: "11mins"},
+                {depart: "17:06", arrive: "17:16", note: "11mins"}
+
+              ]
+            },
+            stops: 
+            [
+              {
+                name:"Honcho Street",
+                description:"Higashiura Historic Alleys: old wooden merchant architecture from Fujiyoshida's 1000-year silk-weaving history<br>Nishiura Historic Alleys: atmospheric 1950s lantern-lit alleys for evening stroll)",
                 stores:[]
               }
             ]
           }
         ]
+      },
+      {
+        day: "Day 5",
+        title: "YAMANASHI (2 February - Tuesday)",
+        weather: "4–6°C / -4– -7°C",
+        prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
+        lunch: "IDATEN BETTEI Honten",
+        districts: 
+        [
+          {
+            name:"Fujikawaguchiko, Minamitsuru",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+            {
+              summary:"Fujikyuko Line: Gekkōji → Kawaguchiko<br>Green Line: Kawaguchiko Station → Nenba Minshuku",
+              trainTimes:
+              [
+                {depart: "09:10", arrive: "09:47", note: "Green Line Bus (37mins)"},
+                {depart: "09:40", arrive: "10:17", note: "Green Line Bus (37mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Saiko Lake",
+                description:"",
+                stores:
+                [
+                  {name:"Saiko Nenba-hama: a spot overlooking Mt. Fuji from across Lake Sai"},
+                  {name:"Saiko Iyashi-no-Sato Nenba (09:30–16:30): a village of traditional thatched-roof houses"},
+                  {
+                    name:"Kedai Nenek",
+                    items:
+                    [
+                      {name:"Chicken karaage", price:"~¥600"},
+                      {name:"Sweet potato fries", price:"~¥300"},
+                      {name:"Beef Yakiniku & Rice", price:"¥1,500"},
+                      {name:"Chicken Hamburg & Rice", price:"¥1,500"},
+                      {name:"Beef Curry & Rice", price:"¥1,200"},
+                      {name:"Beef Ramen/Udon", price:"¥1,200"}
+                    ]
+                  }
+                ],
+                extras:"Dkt Omoideya Souvenir Store in Saiko Iyashi-sato-no-nenba, ada jual Kinseiken Shingen Mochi (try tengok ingredients)"
+              },
+              {
+                name:"Fujikawaguchiko Masjid",
+                description:"Red Line: Saiko Iyashi-sato-no-nenba → Kawaguchiko Herb Hall",
+                stores:[]
+              },
+              {
+                name:"IDATEN BETTEI Honten",
+                description:"Authentic Japanese cuisine near Kawaguchiko Station (350m), with prayer room available",
+                stores:
+                [
+                  {
+                    name:"Ala carte menu",
+                    items:
+                    [
+                      {name:"Miso ramen with chicken broth", price:"¥2,200"},
+                      {name:"Rice with tofu skin (yuba)", price:"¥1,650"},
+                      {name:"Rice with miso soup", price:"¥770"},
+                      {name:"Wagyu beef sushi", price:"¥1,980"},
+                      {name:"Japanese steamed egg pudding with shrimp & mushroom", price:"¥825"},
+                      {name:"Fuji-no-sake salmon tempura", price:"¥1,100"}
+                    ],
+                  }
+                ],    
+                images:
+                [
+                  {
+                    src:"images/IDATENBETTEI.1.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/IDATENBETTEI.2.jpg",
+                    caption:"",
+                  },
+                  {
+                    src:"images/IDATENBETTEI.3.jpg",
+                    caption:"",
+                  },
+                  {
+                    src:"images/IDATENBETTEI.4.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/IDATENBETTEI.5.jpg",
+                    caption:""
+                  }
+                ], 
+                extras: [""]
+              },
+            ]
+          },
+          {
+           name:"Oshino",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+            {
+              summary:"Kawaguchiko Station-Zendana-Gotemba Station: Kawaguchiko Station → Oshinohakkai<br>OR<br>Fujikko-go(Loop Shuttle): Kawaguchiko Station → Oshinohakkai)",
+              trainTimes:
+              [
+                {depart: "12:45", arrive: "13:14", note: "Fujikko-go (Loop Shuttle (Right)) 29mins"},
+                {depart: "13:00", arrive: "13:23", note: "Kawaguchiko Station-Zendana-Gotemba Station 23mins"},
+                {depart: "13:45", arrive: "14:14", note: "Fujikko-go (Loop Shuttle (Left)) 29mins"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Oshino Hakkai",
+                description:"A set of eight ponds in Oshino, fed by snow melt from the slopes of nearby Mt. Fuji that filters down the mountain through porous layers of lava for over 80 years, resulting in very clear spring water",
+                stores:
+                [
+                  {
+                    name:"Mugwort mochi",
+                    items:
+                    [
+                      {name:"", price:"¥150–¥250"}
+                    ]
+                  }                
+                ]
+              }
+            ] 
+          }
+        ]  
       }
     ];
 
@@ -1198,7 +1340,8 @@ header {
       }
     });
 
-    function render() {
+    function render() 
+    {
       renderTabs();
       const el = document.getElementById("content");
       const day = tripData[currentDayIdx];
@@ -1311,15 +1454,7 @@ header {
       }
 
       // Level 1: Day Overview
-      el.innerHTML = `
-        <h2 style="margin-bottom:10px;">${day.title}</h2>
-        <div class="info-box">
-          <div><strong>Weather:</strong> ${day.weather}</div>
-          <div><strong>Prayer Times:</strong> ${day.prayers}</div>
-          <div><strong>Lunch:</strong> ${day.lunch}</div>
-        </div>
-        <div class="section-title">Neighborhoods / Districts</div>
-        ${day.districts.map((dist, i) => `
+        const renderDistrictCard = (dist, i) => `
           <div class="card" onclick="selectDistrict(${i})">
             <div>
               <h3>${dist.name}</h3>
@@ -1327,14 +1462,39 @@ header {
             </div>
             <span class="arrow">›</span>
           </div>
-        `).join("")}
-      `;
+        `;
+
+        const districtsHtml = currentDayIdx === 1 ? `
+          <div class="section-title" style="margin-top:16px;">OPTION 1</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Done with Kappabashi yesterday? Go to Ginza first, then finish the evening with a short visit to Asakusa.
+          </div>
+          ${[0, 1].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 2</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Want a second round at Kappabashi? Go to Asakusa first, then Ginza at noon (it stays open till ~21:00).
+          </div>
+          ${[2, 3].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+        ` : `
+          <div class="section-title">Neighborhoods / Districts</div>
+          ${(day.districts || []).map((dist, i) => renderDistrictCard(dist, i)).join("")}
+        `;
+        el.innerHTML = `
+          <h2 style="margin-bottom:10px;">${day.title}</h2>
+          <div class="info-box">
+          <div><strong>Weather:</strong> ${day.weather}</div>
+          <div><strong>Prayer Times:</strong> ${day.prayers}</div>
+          <div><strong>Lunch:</strong> ${day.lunch}</div>
+          </div>
+            ${districtsHtml}
+        `;
     }
-    render();
-  </script>
-  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" type="button" aria-label="Close map" onclick="closeLightbox(event)">×</button>
-    <img id="lightbox-img" src="" alt="Expanded map" />
-  </div>
-</body>
-</html> 
+      render();
+        </script>
+        <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+          <button class="lightbox-close" type="button" aria-label="Close map" onclick="closeLightbox(event)">×</button>
+          <img id="lightbox-img" src="" alt="Expanded map" />
+        </div>
+        </body>
+        </html> 
