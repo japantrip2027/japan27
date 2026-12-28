@@ -1037,10 +1037,16 @@ header {
                 description:"wagyu burger; prayer room at level 3",
                 stores:
                 [
-                  {name:"Wagyu Burger", price:"¥1,400 (single), ¥2,100 (double), ¥2,800 (triple)"},
-                  {name:"Wagyu Cheeseburger", price:"¥1,500 (single), ¥2,300 (double), ¥3,100 (triple)"},
-                  {name:"Wagyu Skewers", price:"¥3,000"},
-                  {name:"Wagyu Steak Over Rice", price:"¥3,500"}
+                  {
+                    name: "HALAL WAGYU BURGER & SKEWER SHIBUYA STALL",
+                    items:
+                    [
+                      {name:"Wagyu Burger", price:"¥1,400 (single), ¥2,100 (double), ¥2,800 (triple)"},
+                      {name:"Wagyu Cheeseburger", price:"¥1,500 (single), ¥2,300 (double), ¥3,100 (triple)"},
+                      {name:"Wagyu Skewers", price:"¥3,000"},
+                      {name:"Wagyu Steak Over Rice", price:"¥3,500"}
+                    ]
+                  }
                 ]
               }
             ]
@@ -1087,9 +1093,9 @@ header {
       {
         day: "Day 4",
         title: "YAMANASHI (1 February - Monday)",
-        weather: "4–6°C / -4– -7°C",
+        weather: "4–6°C / -4 – -7°C",
         prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
-        lunch: "mama masak",
+        lunch: "Bawa bekal",
         districts: 
         [
           {
@@ -1113,6 +1119,11 @@ header {
               {
                 name:"Kawaguchiko-ohashi Bridge",
                 description:"Cross the bridge (~1km) to for a Mt. Fuji view across Lake Kawaguchi<br><br>rent a bike (regular or electric) from bike rental stores around the masjid area OR walk"
+              },
+              {
+                name:"OGINO Kawaguchiko Store",
+                description:"supermarket",
+                stores:[]
               },
               {
                 name:"LAWSON",
@@ -1144,6 +1155,11 @@ header {
                 name:"Honcho Street",
                 description:"Higashiura Historic Alleys: old wooden merchant architecture from Fujiyoshida's 1000-year silk-weaving history<br>Nishiura Historic Alleys: atmospheric 1950s lantern-lit alleys for evening stroll)",
                 stores:[]
+              },
+              {
+                name:"OGINO Fujiyoshida",
+                description:"supermarket: 16min 1.2km from Airbnb",
+                stores:[]
               }
             ]
           }
@@ -1152,9 +1168,9 @@ header {
       {
         day: "Day 5",
         title: "YAMANASHI (2 February - Tuesday)",
-        weather: "4–6°C / -4– -7°C",
-        prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
-        lunch: "IDATEN BETTEI Honten",
+        weather: "4–6°C / -4 – -7°C",
+        prayers: "Subuh ~05:17 · Syuruk ~06:39 · Zohor ~11:59 · Asar ~14:51 · Maghrib ~17:19 · Isyak ~18:35",
+        lunch: "Kedai Nenek / Momoya Tea House / <s>IDATEN BETTEI Honten</s>",
         districts: 
         [
           {
@@ -1179,11 +1195,17 @@ header {
                   {name:"Saiko Nenba-hama: a spot overlooking Mt. Fuji from across Lake Sai"},
                   {name:"Saiko Iyashi-no-Sato Nenba (09:30–16:30): a village of traditional thatched-roof houses"},
                   {
-                    name:"Kedai Nenek",
+                    name:"Kedai Nenek (10:30–16:30)",
                     items:
                     [
                       {name:"Chicken karaage", price:"~¥600"},
-                      {name:"Sweet potato fries", price:"~¥300"},
+                      {name:"Sweet potato fries", price:"~¥300"}
+                    ]
+                  },
+                  {
+                    name:"Momoya Tea House (11:00–15:00)",
+                    items:
+                    [
                       {name:"Beef Yakiniku & Rice", price:"¥1,500"},
                       {name:"Chicken Hamburg & Rice", price:"¥1,500"},
                       {name:"Beef Curry & Rice", price:"¥1,200"},
@@ -1199,7 +1221,7 @@ header {
                 stores:[]
               },
               {
-                name:"IDATEN BETTEI Honten",
+                name:"<s>IDATEN BETTEI Honten</s>",
                 description:"Authentic Japanese cuisine near Kawaguchiko Station (350m), with prayer room available",
                 stores:
                 [
@@ -1275,6 +1297,463 @@ header {
             ] 
           }
         ]  
+      },
+      {
+        day: "Day 6",
+        title: "KYOTO (3 February - Wednesday)",
+        weather: "8–10°C / 1–2°C",
+        prayers: "Subuh ~05:28 · Syuruk ~06:54 · Zohor ~12:11 · Asar ~15:05 · Maghrib ~17:28 · Isyak ~18:49",
+        lunch: "Bawa bekal",
+        districts: 
+        [
+          {
+            name:"Kyoto",
+            overview:"",
+            transport:
+            {
+              summary:"Fujikyuko Line: Gekkōji → Kawaguchiko (11mins)<br>Fujikyu Express Highway Bus (Mishima Liner): Kawaguchiko Station → Mishima Station North Exit<br>JR Tokaido Shinkansen (Hikari): Mishima Station → Kyoto Station",
+              trainTimes:
+              [
+                {depart: "09:20", arrive: "10:50", note: "Mishima Liner Bus (1hr 30mins)"},
+                {depart: "11:46", arrive: "13:43", note: "Shinkansen (1 hr 57 mins)"},
+                {depart: "13:46", arrive: "15:43", note: "Shinkansen (1hr 57mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kyoto Station",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Luggage Storage",
+                    items:
+                    [
+                      {name:"at Kyoto Station if arrive by 13:45", price:""},
+                      {name:"straight to Airbnb if arrive by 15:45", price:""}
+                    ]
+                  },
+                  {
+                    name:"Supermarket",
+                    items:
+                    [
+                      {name:""}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]   
+      },
+      {
+        day: "Day 7",
+        title: "KYOTO (4 February - Thursday)",
+        weather: "8–10°C / 0–1°C",
+        prayers: "Subuh ~05:29 · Syuruk ~06:53 · Zohor ~12:14 · Asar ~15:07 · Maghrib ~17:29 · Isyak ~18:51",
+        lunch: "Bawa bekal",
+        districts: 
+        [
+          {
+            name:"South Kyoto (Fushimi Inari)",
+            overview:"",
+            transport:
+            {
+              summary:"Nara Line: Kyoto → Inari",
+              trainTimes:
+              [
+                {depart: "07:15", arrive: "07:21", note: "6mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Fushimi Inari Sennbon Tori",
+                description:"~1 hour",
+                stores:
+                []
+              }
+            ]
+          },
+          {
+            name:"East Kyoto",
+            overview:"Kiyomizu-dera and the surrounding Gion area",
+            transport:
+            {
+              summary:"Keihan Line: Fushimi Inari → Kiyomizu-Gojō",
+              trainTimes:
+              [
+                {depart: "08:33", arrive: "08:39", note:"7mins"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Ishikawa Pottery Studio",
+                description:"self-service pottery store",
+                stores:
+                []
+              },
+              {
+                name:"Chawanzaka: Teapot Lane",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Kiyomizu-dera",
+                description:"Spend a max of ~1hr 30mins only",
+                stores:
+                []
+              },
+              {
+                name:"Sannenzaka/Ninenzaka Street",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Hanamikoji Street",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Shirakawa Canal/Tatsumi Bridge",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Halal Ramen Honolu Premier, Gion (11:30–15:00; 19:00–21:30)",
+                    items:
+                    [
+                      {name:"Spicy Fried Chicken Ramen", price:"¥2,590"},
+                      {name:"Special Rich Chicken Flavor Ramen", price:"¥2,290"},
+                      {name:"Spicy Special Rich Flavor Ramen", price:"¥2,590"},
+                      {name:"Spicy Wagyu BBQ Ramen", price:"¥2,790"},
+                      {name:"Rich Chicken Flavor Ramen", price:"¥1,690"},
+                      {name:"Spicy Ramen", price:"¥1,990"},
+                      {name:"Fried Chicken Ramen", price:"¥2,290"},
+                      {name:"Wagyu BBQ Ramen", price:"¥2,490"},
+                      {name:"Kid's Ramen", price:"¥600"},
+                      {name:"Mini Wagyu Rice 50g", price:"¥1,590"},
+                      {name:"Mitarashi Dumplings (3pcs)", price:"¥440"}
+                    ]
+
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/honolu-ramen.1.jpg",
+                    caption:"Menu"
+                  },
+                  {
+                    src:"images/honolu-ramen.2.jpg",
+                    caption:"Menu"
+                  }
+                ]
+              },
+              {
+                name:"Snacks & Drinks",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"GOKAGO",
+                    items:
+                    [
+                      {name:"Matcha latte", price:"¥700"}
+                    ]
+                  },
+                  {
+                    name:"Mochi Mochi",
+                    items:
+                    [
+                      {name:"Mochi pounding experience + 1 mochi", price:"¥2,000"}
+                    ]
+                  },
+                  {
+                    name:"MACCHA HOUSE",
+                    items:
+                    [
+                      {name:"Tiramisu", price:"¥900"},
+                      {name:"Uji Matcha / Matcha Strawberry Tiramisu + drink set", price:"¥1,350"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"Central Kyoto",
+            overview:"",
+            transport:
+            {
+              summary:"",
+              trainTimes:[]
+            },
+            stops:
+            [
+              {
+                name:"Kyoto National Garden/Kyoto Imperial Palace",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Nidec Kyoto Tower",
+                description:"Karasuma Line: Marutamachi → Kyoto (7mins)",
+                stores:
+                []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 8",
+        title: "KYOTO / OSAKA (5 February - Friday)",
+        weather: "8–10°C / 1–3°C",
+        prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:11 · Asar ~15:07 · Maghrib ~17:31 · Isyak ~18:52",
+        lunch: "GYUMON Kyoto",
+        districts: 
+        [
+          {
+            name:"Shiga Prefecture",
+            overview:"Harie village",
+            transport:
+            {
+              summary:"Kosei Line: Kyoto → Shin-Asahi<br>Kosei Line: Shin-Asahi → Kyoto",
+              trainTimes:
+              [
+                {depart: "08:19", arrive: "09:05", note: "To Shin-Asahi (46mins)"},
+                {depart: "08:47", arrive: "09:30", note: "To Shin-Asahi (46mins)"},
+                {depart: "12:14", arrive: "12:58", note: "From Shin-Asahi (44mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Shinasahicho Harie",
+                description:"a quiet residential village on the west side of Lake Biwa, famous as Shozu no Sato (Village of Pure Water) for its spring-fed kabata household water channels",
+                stores:
+                [
+                  {
+                    name:"Local Kabata Tour (cash-only)",
+                    items:
+                    [
+                      {name:"Adult", price:"¥1,500"},
+                      {name:"Child", price:"¥500"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"Kyoto",
+            overview:"Lunch + Prayer before taking the train to Osaka",
+            transport:
+            {
+              summary:"",
+              trainTimes:
+              [
+                {depart: ", arrive: ", note:""}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Luggage storage",
+                description:"At Kyoto Station",
+                stores:
+                [
+                  {
+                    name:"near Hachigo-nishiji Exit (?)",
+                    items:
+                    [
+                      {name:"Large locker", price:"¥"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"GYUMON Kyoto",
+                    items:
+                    [
+                      {name:"Giant Crispy Karaage Ramen", price:"¥2,690"},
+                      {name:"Wagyu Ramen (Shoulder)", price:"¥3,110"},
+                      {name:"Egg & Nori Wagyu Ramen (Shoulder)", price:"¥3,690"},
+                      {name:"All Toppings Wagyu Ramen (Shoulder)", price:"¥3,930"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/GYUMON-kyoto.jpg",
+                    caption:""
+                  },
+                ]
+              },
+              {
+                name:"Prayer at ?",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"",
+                    items:[]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
+                stores:
+                [
+                  {
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
+                  }
+                ]
+              }
+            ],
+          }
+        ],
+      },
+      {
+        day: "Day 9",
+        title: "OSAKA (6 February - Saturday)",
+        weather: "9–10°C / 2–3°C",
+        prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:12 · Asar ~15:09 · Maghrib ~17:32 · Isyak ~18:52",
+        lunch: "Best Halal Ramen Marhaba!",
+        districts: 
+        [
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"1. Airbnb → Osaka Castle:<br>   Sakaisuji Line: Nippombashi (Platform 2) → Sakaisuji Hommachi (Platform 2): 3mins<br>   Chuo Line: Sakaisuji Hommachi (Platform 1) → Tanimachi 4-chome (Platform 1): 2min<br><br>2. Osaka Castle → Tsutenkaku/Shinsekai: Osaka Loop Line: Ōsakajōkōen (Platform 2) → Shin-Imamiya (Platform 3/4): 15min",
+              trainTimes:
+              [
+                {depart: "08:11", arrive: "08:14", note: "Sakaisuji Line (3mins)"},
+                {depart: "08:17", arrive: "08:19", note: "Chuo Line (2mins)"},
+                {depart: "09:58", arrive: "10:14", note: "Osaka Loop Line (16mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Tsutenkaku Tower/Shinsekai Market",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"Prayer → Lunch",
+                description:"Balik Airbnb utk solat → Lunch",
+                stores:
+                [
+                  {
+                    name:"Best Halal Ramen Marhaba! (11:00–22:30)",
+                    items:
+                    [
+                      {name:"Wagyu Ramen", price:"¥2480"},
+                      {name:"Roast Chicken Ramen", price:"¥1680"},
+                      {name:"Triple Wagyu Chicken Paitan Ramen", price:"¥2880"},
+                      {name:"ZANMAI (beef tongue) Ramen", price:"¥4880"},
+                      {name:"Creme brulee",price:"¥500"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/marhaba.jpg",
+                    caption:"Menu"
+                  }
+                ]
+              },
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"kalau sempat/nak singgah: lepas solat/before lunch",
+                stores:[]
+              },
+              {
+                name:"Shinsaibashi-suji Shopping Street (11:00–20:00)",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"",
+                stores:[]
+              }
+            ]
+          }
+        ]
       }
     ];
 
