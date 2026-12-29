@@ -225,7 +225,52 @@ header {
                 { depart: "11:52", arrive: "13:00", note: ""}
               ]
             },
-            stops: [],
+            stops: 
+            [
+              {
+                name:"Dayroom: Showers, Nap Rooms (07:00–21:00)",
+                description:"T2 Satellite / 3F / After Security Check (International Flights)<br>This is an area after passing through security screening.",
+                stores:
+                [
+                  {
+                    name:"Showers",
+                    items:
+                    [
+                      {name:"1st 30 minutes", price:"¥1,500"},
+                      {name:"Every 15 minutes thereafter", price:"¥750"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Breakfast",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"La Toque (ラ・トック): Terminal 2, 4F, Main Building (public area before passport control)",
+                    items:
+                    [
+                      {name:"Japanese Curry Rice With Big Chicken Cutlet", price:"¥1,591"}
+                    ]
+                  },
+                  {
+                    name:"Sojibou",
+                    items:
+                    [
+                      {name:"Sojibo Set", price:"¥1,100"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/sojibo-set.jpg",
+                    caption:"Sojibo Set"
+                  }
+                ]
+              }
+            ],
             mapImage: "images/NRT-asakusa.jpg",
             mapCaption: "NRT to Asakusa",
             extras: 
@@ -538,9 +583,25 @@ header {
             stops:
             [
               {
-                name:"Marunouchi Tokyo Station Square",
-                description:"photo spot overlooking Tokyo Station, with the Imperial Palace in the opposite direction",
-                stores:[]
+                name:"Tokyo Station",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Marunouchi Tokyo Station Square",
+                    items:
+                    [
+                      {name:"photo spot overlooking Tokyo Station, with the Imperial Palace in the opposite direction", price:""}
+                    ]
+                  },
+                  {
+                    name:"TRAVELER'S FACTORY STATION (10:00–21:00)",
+                    items:
+                    [
+                      {name:"", price:""}
+                    ]
+                  }
+                ]
               },
               {
                 name:"Ginza Loft (11:00–21:00)",
@@ -998,7 +1059,15 @@ header {
                 description:"",
                 stores:
                 [
-                  {name:"Lobster roll", price:"¥1,950 (small), ¥2,980 (light), ¥4,470 (regular)"}
+                  {
+                    name:"Lobster roll",
+                    items:
+                    [
+                      {name:"Small", price:"¥1,950"},
+                      {name:"Light", price:"¥2,980"},
+                      {name:"Regular", price:"¥4,470"}
+                    ]
+                  }
                 ]
               },
               {
@@ -1068,23 +1137,39 @@ header {
               },
               {
                 name:"Isetan Shinjuku (10:00–20:00)",
-                description:"5F for Living/Bedding section",
-                stores:[]
+                description:"",
+                stores:
+                [
+                  {name:"5F for Living/Bedding section", price:""}
+                ]
               },
               {
                 name:"Beams Japan (11:00–20:00)",
-                description:"B1F-1F: affordable souvenirs, local crafts, and lifestyle goods<br>2F-3F: Japanese clothing and collaborations",
-                stores:[]
+                description:"",
+                stores:
+                [
+                  {name:"B1F-1F: affordable souvenirs, local crafts, and lifestyle goods", price:""},
+                  {name:"2F-3F: Japanese clothing and collaborations", price:""}
+                ]
               },
               {
-                name:"BicCamera Shinjuku Station East Store (10:00–22:00)",
-                description:"watches are on B1F (watch battery/repair desk closes at 20:00)",
-                stores:[]
+                name:"BicCamera Shinjuku (10:00–22:00)",
+                description:"",
+                stores:
+                [
+                  {name:"B1F (East Exit): Seiko Watches", price:""},
+                  {name:"5F (East Exit): Home/Kitchenware (Zojirushi Flasks)", price:""},
+                  {name:"8F (East Exit): sStandard Prod"}
+                ],
+                extras:"Combine 10% tax-free (on purchases over ¥5,500 tax-included) with an online Bic Camera tourist coupon for an extra 5%–7% off (most home goods, kitchenware, and watches qualify)."
               },
               {
                 name:"Okadaya Shinjuku Main Store (10:30–20:30)",
-                description:"fabric, sewing, and craft superstore operating across floors 6F-11F of the Shinjuku Okadaya TF Building",
-                stores:[]
+                description:"6F-11F of the Shinjuku Okadaya TF Building",
+                stores:
+                [
+                  {name:"6F-11F: fabric, sewing, and craft superstore", price:""}
+                ]
               }
             ]
           }
@@ -1121,9 +1206,12 @@ header {
                 description:"Cross the bridge (~1km) to for a Mt. Fuji view across Lake Kawaguchi<br><br>rent a bike (regular or electric) from bike rental stores around the masjid area OR walk"
               },
               {
-                name:"OGINO Kawaguchiko Store",
-                description:"supermarket",
-                stores:[]
+                name:"Supermarket",
+                description:"",
+                stores:
+                [
+                  {name:"OGINO Kawaguchiko Store", price:""}
+                ]
               },
               {
                 name:"LAWSON",
@@ -1153,13 +1241,20 @@ header {
             [
               {
                 name:"Honcho Street",
-                description:"Higashiura Historic Alleys: old wooden merchant architecture from Fujiyoshida's 1000-year silk-weaving history<br>Nishiura Historic Alleys: atmospheric 1950s lantern-lit alleys for evening stroll)",
-                stores:[]
+                description:"",
+                stores:
+                [
+                  {name:"Higashiura Historic Alleys: old wooden merchant architecture from Fujiyoshida's 1000-year silk-weaving history", price:""},
+                  {name:"Nishiura Historic Alleys: atmospheric 1950s lantern-lit alleys for evening stroll", price:""}
+                ]
               },
               {
-                name:"OGINO Fujiyoshida",
-                description:"supermarket: 16min 1.2km from Airbnb",
-                stores:[]
+                name:"Supermarket",
+                description:"",
+                stores:
+                [
+                  {name:"OGINO Fujiyoshida (16min 1.2km from Airbnb)", price:""}
+                ]
               }
             ]
           }
@@ -1188,12 +1283,18 @@ header {
             stops:
             [
               {
-                name:"Saiko Lake",
+                name:"Lake Saiko (西湖)",
                 description:"",
                 stores:
                 [
-                  {name:"Saiko Nenba-hama: a spot overlooking Mt. Fuji from across Lake Sai"},
-                  {name:"Saiko Iyashi-no-Sato Nenba (09:30–16:30): a village of traditional thatched-roof houses"},
+                  {name:"Saiko Nenba-hama: a spot at the lake's western end overlooking Mt. Fuji"},
+                  {
+                    name:"Saiko Iyashi-no-Sato Nenba (09:30–16:30)",
+                    items:
+                    [
+                      {name:"a mixture between open air museum and craft village, built in the style of a traditional village with thatched roof farmhouses.", price:""}
+                    ]
+                  },
                   {
                     name:"Kedai Nenek (10:30–16:30)",
                     items:
@@ -1216,7 +1317,7 @@ header {
                 extras:"Dkt Omoideya Souvenir Store in Saiko Iyashi-sato-no-nenba, ada jual Kinseiken Shingen Mochi (try tengok ingredients)"
               },
               {
-                name:"Fujikawaguchiko Masjid",
+                name:"Prayer at Fujikawaguchiko Masjid",
                 description:"Red Line: Saiko Iyashi-sato-no-nenba → Kawaguchiko Herb Hall",
                 stores:[]
               },
@@ -1308,7 +1409,7 @@ header {
         [
           {
             name:"Kyoto",
-            overview:"",
+            overview:"Kyoto Prefecture (京都府, Kyōto-fu) is part of the Kansai Region, extending to the Sea of Japan coast in the north. The prefectural capital is Kyoto City, which used to serve as the national capital for more than one thousand years, and today offers more historical and traditional attractions than any other Japanese city.",
             transport:
             {
               summary:"Fujikyuko Line: Gekkōji → Kawaguchiko (11mins)<br>Fujikyu Express Highway Bus (Mishima Liner): Kawaguchiko Station → Mishima Station North Exit<br>JR Tokaido Shinkansen (Hikari): Mishima Station → Kyoto Station",
@@ -1322,26 +1423,48 @@ header {
             stops:
             [
               {
-                name:"Kyoto Station",
+                name:"Luggage Storage: Airbnb",
                 description:"",
+                stores:[]
+              },
+              {
+                name:"Shosei-en Garden",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"Kyoto Station",
+                description:"Kyoto's futuristic railway station building constructed on the 1,200th anniversary of the capital's foundation in Kyoto and opened to the public in 1997",
                 stores:
                 [
                   {
-                    name:"Luggage Storage",
+                    name:"JR Kyoto ISETAN Department Store (10:00–20:00)",
+                    description:"JR Kyoto Isetan department store occupies ten stories in the western portion of the station building.<br>Goods on sale include clothing, accessories, food, local souvenirs and stationery",
                     items:
                     [
-                      {name:"at Kyoto Station if arrive by 13:45", price:""},
-                      {name:"straight to Airbnb if arrive by 15:45", price:""}
+                      {name:"Traditional Crafts & Towels (8F / 10F): featuring a dedicated Imabari towel section alongside Kyoto ceramics, lacquerware, and chopsticks", price:""},
+                      {name:"Stationery & Characters (10F): houses a curated stationery corner & occasional pop-up character shops", price:""},
+                      {name:"Aerial Walkway / Skyway (10F): a free, covered glass tunnel suspended 45m above the central concourse with panoramic views of Kyoto Tower and the northern mountains", price:""},
+                      {name:"Food & Souvenir Hall @ depachika (B1F & B2F): fruit & fresh produce (B2F), Uji Matcha & Loose Leaf Japanese Teas", price:""}
                     ]
                   },
                   {
-                    name:"Supermarket",
+                    name:"Porta Underground Shopping Mall (10:00–20:00)",
+                    description:"Kyoto Station extends underground into the Porta shopping mall. There are roughly 100 shops and restaurants, as well as access to the Karasuma Subway Line.",
                     items:
-                    [
-                      {name:""}
-                    ]
+                    []
                   }
                 ]
+              },
+              {
+                name:"Supermarket",
+                description:"Market Garden KOHYO AEON MALL KYOTO Store",
+                items:[]
+              },
+              {
+                name:"Toji Temple (東寺, Tōji, East)",
+                description:"One of Kyoto's many UNESCO World Heritage sites.<br>Site of Japan's tallest wooden pagoda, Toji's five-storied pagoda stands at 57m tall, and has become a symbol of both the temple and Kyoto as it can be seen from many places across the city.",
+                items:[]
               }
             ]
           }
@@ -1352,8 +1475,8 @@ header {
         title: "KYOTO (4 February - Thursday)",
         weather: "8–10°C / 0–1°C",
         prayers: "Subuh ~05:29 · Syuruk ~06:53 · Zohor ~12:14 · Asar ~15:07 · Maghrib ~17:29 · Isyak ~18:51",
-        lunch: "Bawa bekal",
-        districts: 
+        lunch: "Halal Ramen Honolu Premier, Gion",
+        districts:
         [
           {
             name:"South Kyoto (Fushimi Inari)",
@@ -1369,15 +1492,23 @@ header {
             stops:
             [
               {
-                name:"Fushimi Inari Sennbon Tori",
-                description:"~1 hour",
+                name:"Fushimi Inari Taisha",
+                description:"Famous for its thousands of vermilion torii gates",
                 stores:
-                []
+                [
+                  {
+                    name:"Senbon Torii",
+                    items:
+                    [
+                      {name:"At the very back of the shrine's main grounds is the entrance to the torii gate-covered hiking trail, which starts with two dense, parallel rows of gates called Senbon Torii (thousands of torii gates). The torii gates along the entire trail are donations by individuals and companies", price:""}
+                    ]
+                  }
+                ]
               }
             ]
           },
           {
-            name:"East Kyoto",
+            name:"East Kyoto (Higashiyama Ward)",
             overview:"Kiyomizu-dera and the surrounding Gion area",
             transport:
             {
@@ -1402,36 +1533,70 @@ header {
                 []
               },
               {
-                name:"Kiyomizu-dera",
-                description:"Spend a max of ~1hr 30mins only",
-                stores:
-                []
-              },
-              {
-                name:"Sannenzaka/Ninenzaka Street",
-                description:"",
-                stores:
-                []
-              },
-              {
-                name:"Hanamikoji Street",
-                description:"",
-                stores:
-                []
-              },
-              {
-                name:"Shirakawa Canal/Tatsumi Bridge",
-                description:"",
-                stores:
-                []
-              },
-              {
-                name:"Lunch + Prayer",
-                description:"",
+                name:"Kiyomizu-dera (06:00–18:00)",
+                description:"best known for its wooden stage that juts out from its main hall, 13 meters above the hillside. The stage affords nice views of the numerous cherry and maple trees below that erupt in a sea of color in spring and fall, as well as of the city of Kyoto in the distance. The main hall, which together with the stage was built without the use of nails.<br>Other structures on the spacious temple grounds include the Okunoin Hall, which resembles the main hall on a smaller scale and has also a stage, providing an excellent view of the Kiyomizu-dera and the vermilion three-storied pagoda.",
                 stores:
                 [
                   {
-                    name:"Halal Ramen Honolu Premier, Gion (11:30–15:00; 19:00–21:30)",
+                    name:"Admission ticket",
+                    items:
+                    [
+                      {name:"Adult", price:"¥500"},
+                      {name:"Children", price:"¥200"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/from-the-stage-of-okunoin-hall.jpg",
+                    caption:"View from the stage of Okunoin Hall"
+                  }
+                ]
+              },
+              {
+                name:"Preserved Historic Streets of the Higashiyama Ward",
+                description:"From the Kiyomizu-dera, passing through the Sannenzaka/Ninenzaka Street/Stairs, to the Yasaka Pagoda, the last remnant of Hokanji Temple",
+                stores:
+                [
+                  {
+                    name:"Sannenzaka/Ninenzaka Streets",
+                    items:[]
+                  },
+                  {
+                    name:"Yasaka Pagoda, Hokanji Temple",
+                    items:[]
+                  }
+                ]
+              },
+              {
+                name:"Gion",
+                description:"Kyoto's most famous geisha district, located around Shijo Avenue between Yasaka Shrine in the east and the Kamo River in the west. It is filled with traditional wooden machiya merchant houses serving as shops, restaurants and ochaya (teahouses), where geiko (Kyoto dialect for geisha) and maiko (geiko apprentices) entertain.",
+                stores:
+                [
+                  {
+                    name:"Hanami-koji Street",
+                    items:
+                    [
+                      {name:"A nice (and expensive) place to dine, the street and its side alleys are lined with preserved machiya houses many of which now function as restaurants, serving Kyoto-style kaiseki ryori (Japanese haute cuisine) and other types of local and international meals, interspersed with a number of ochaya (teahouses)", price:""}
+                    ]
+                  },
+                  {
+                    name:"Shirakawa area",
+                    items:
+                    [
+                      {name:"Starting from the Tatsumi Bridge and runs along Shirakawa Canal, lined by willow tress, restaurants, and ochayas",price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"Halal Ramen Honolu Premier, Gion (11:30–15:00; 19:00–21:30)",
+                stores:
+                [
+                  {
+                    name:"Menu",
                     items:
                     [
                       {name:"Spicy Fried Chicken Ramen", price:"¥2,590"},
@@ -1470,7 +1635,7 @@ header {
                     name:"GOKAGO",
                     items:
                     [
-                      {name:"Matcha latte", price:"¥700"}
+                      {name:"Uji Matcha Latte + Matcha Ice Cream", price:"¥700 + ¥350"}
                     ]
                   },
                   {
@@ -1488,7 +1653,22 @@ header {
                       {name:"Uji Matcha / Matcha Strawberry Tiramisu + drink set", price:"¥1,350"}
                     ]
                   }
-                ]
+                ],
+                images:
+                    [
+                      {
+                        src:"images/gokago-menu.jpg",
+                        caption:"GOKAGO menu"
+                      },
+                      {
+                        src:"images/mochi-mochi.jpg",
+                        caption:"Mochi Mochi menu"
+                      },
+                      {
+                        src:"images/maccha-house.jpg",
+                        caption:"MACCHA HOUSE menu"
+                      }
+                    ]
               }
             ]
           },
@@ -1497,26 +1677,85 @@ header {
             overview:"",
             transport:
             {
-              summary:"",
+              summary:"Option 1:<br>Karasuma Line: Marutamachi → Kyoto (7mins)<br><br>Option 2:<br>  i) Nishiki Market → Kyoto Station: walk for ~31mins (2.2km)<br>OR<br>ii) Nishiki Market West Entrance → Shijō Station via Exit 1 →<br>Karasuma Line: Shijō Station (Platform 1) → Kyoto Station (Platform 1): 3mins",
               trainTimes:[]
             },
             stops:
             [
               {
-                name:"Kyoto National Garden/Kyoto Imperial Palace",
+                name:"Kyoto National Garden @ Kyoto Imperial Park (09:00–16:00)",
                 description:"",
                 stores:
-                []
+                [
+                  {
+                    name:"Kyoto Imperial Palace",
+                    items:
+                    [
+                      {name:"The Imperial Family’s residence until 1868<br><br>p/s: The Shishinden (main hall) is currently under renovations", price:""}
+                    ]
+                  },
+                  {
+                    name:"Kyoto Sento Imperial Palace",
+                    items:
+                    [
+                      {name:"A secondary palace built as the retirement palace for retired emperors", price:""}
+                    ]
+                  }
+                ]
               },
               {
-                name:"Nidec Kyoto Tower",
-                description:"Karasuma Line: Marutamachi → Kyoto (7mins)",
+                name:"Nishiki Market",
+                description:"A narrow, five block long shopping street lined by more than one hundred shops and restaurants. Known as Kyoto's Kitchen, this lively retail market specializes in all things food related, like fresh seafood, produce, knives and cookware, and is a great place to find seasonal foods and Kyoto specialties, such as Japanese sweets, pickles, dried seafood and sushi.",
                 stores:
-                []
-              }
+                [
+                  {
+                    name:"Ochanoko Saisai, Sakaimachi Street",
+                    items:
+                    [
+                      {name:"A Kyo condiment specialty store offering ready-mades and custom blends of a wide variety of chili products, including furikake, shichimi, and spicy snacks, with many available for sampling. They also carries Kyoto's famous Kyo Rayu furikake (toasted sesame seeds, garlic,chili oil, and crispy Kujo green onions).", price:""}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/ochanoko-saisai.jpg",
+                    caption:"Ochanoko Saisai store"
+                  },
+                  {
+                    src:"images/ochanoko-saisai-map.jpg",
+                    caption:"Nishiki Market Map showing the location of Ochanoko Saisai"
+                  }
+                ]
+              },
+              {
+                name:"Kyoto Station",
+                description:"Kyoto's futuristic railway station building constructed on the 1,200th anniversary of the capital's foundation in Kyoto and opened to the public in 1997",
+                stores:
+                [
+                  {
+                    name:"JR Kyoto ISETAN Department Store (10:00–20:00)",
+                    description:"JR Kyoto Isetan department store occupies ten stories in the western portion of the station building.<br>Goods on sale include clothing, accessories, food, local souvenirs and stationery",
+                    items:
+                    [
+                      {name:"Traditional Crafts & Towels (8F / 10F): featuring a dedicated Imabari towel section alongside Kyoto ceramics, lacquerware, and chopsticks", price:""},
+                      {name:"Stationery & Characters (10F): houses a curated stationery corner & occasional pop-up character shops", price:""},
+                      {name:"Aerial Walkway / Skyway (10F): a free, covered glass tunnel suspended 45m above the central concourse with panoramic views of Kyoto Tower and the northern mountains", price:""},
+                      {name:"Food & Souvenir Hall @ depachika (B1F & B2F): fruit & fresh produce (B2F), Uji Matcha & Loose Leaf Japanese Teas", price:""}
+                    ]
+                  },
+                  {
+                    name:"Porta Underground Shopping Mall (10:00–20:00)",
+                    description:"Kyoto Station extends underground into the Porta shopping mall. There are roughly 100 shops and restaurants, as well as access to the Karasuma Subway Line.",
+                    items:
+                    []
+                  }
+                ]
+              },
             ]
           }
-        ]
+        ],
+        extras:"In season fruits: strawberries, mikan (mandarins), dekopons, and apples"
       },
       {
         day: "Day 8",
@@ -1587,11 +1826,11 @@ header {
               },
               {
                 name:"Lunch + Prayer",
-                description:"",
+                description:"GYUMON Kyoto",
                 stores:
                 [
                   {
-                    name:"GYUMON Kyoto",
+                    name:"Menu",
                     items:
                     [
                       {name:"Giant Crispy Karaage Ramen", price:"¥2,690"},
@@ -1608,19 +1847,179 @@ header {
                     caption:""
                   },
                 ]
+              }
+            ]
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
               },
               {
-                name:"Prayer at ?",
-                description:"",
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
                 stores:
                 [
                   {
-                    name:"",
-                    items:[]
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
                   }
                 ]
               }
+            ],
+          },
+          {
+            name:"Kyoto",
+            overview:"Lunch + Prayer before taking the train to Osaka",
+            transport:
+            {
+              summary:"",
+              trainTimes:
+              [
+                {depart: ", arrive: ", note:""}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Luggage storage",
+                description:"At Kyoto Station",
+                stores:
+                [
+                  {
+                    name:"near Hachigo-nishiji Exit (?)",
+                    items:
+                    [
+                      {name:"Large locker", price:"¥"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"GYUMON Kyoto",
+                stores:
+                [
+                  {
+                    name:"Menu",
+                    items:
+                    [
+                      {name:"Giant Crispy Karaage Ramen", price:"¥2,690"},
+                      {name:"Wagyu Ramen (Shoulder)", price:"¥3,110"},
+                      {name:"Egg & Nori Wagyu Ramen (Shoulder)", price:"¥3,690"},
+                      {name:"All Toppings Wagyu Ramen (Shoulder)", price:"¥3,930"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/GYUMON-kyoto.jpg",
+                    caption:""
+                  },
+                ]
+              }
             ]
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
+                stores:
+                [
+                  {
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
+                  }
+                ]
+              }
+            ],
           },
           {
             name:"Osaka",
@@ -1693,7 +2092,7 @@ header {
         [
           {
             name:"Osaka",
-            overview:"",
+            overview:"Japan's second largest metropolitan area after Tokyo. It has been the economic powerhouse of the Kansai Region for many centuries. Osaka was formerly known as Naniwa. Before the Nara Period, when the capital used to be moved with the reign of each new emperor, Naniwa was once Japan's capital city, the first one ever known.",
             transport:
             {
               summary:"1. Airbnb → Osaka Castle:<br>   Sakaisuji Line: Nippombashi (Platform 2) → Sakaisuji Hommachi (Platform 2): 3mins<br>   Chuo Line: Sakaisuji Hommachi (Platform 1) → Tanimachi 4-chome (Platform 1): 2min<br><br>2. Osaka Castle → Tsutenkaku/Shinsekai: Osaka Loop Line: Ōsakajōkōen (Platform 2) → Shin-Imamiya (Platform 3/4): 15min",
@@ -1707,8 +2106,37 @@ header {
             stops:
             [
               {
-                name:"Tsutenkaku Tower/Shinsekai Market",
-                description:"",
+                name:"Osaka Castle (大阪城, Ōsakajō)",
+                description:"On the former site of the Ishiyama Honganji Temple, which had been destroyed by Oda Nobunage 13 years earlier, the Osaka Castle was began its construction in 1583 with the intention of becoming the center of a new, unified Japan under Toyotomi Hideyoshi rule. It was, then, destroyed in 1615, a few years after Hideyoshi's death.<br>In the 1620s, the castle was rebuilt by Tokugawa Hidetada, but its main castle tower was struck by lightning in 1665 and burnt down.<br>It was not until 1931 that the present ferro-concrete reconstruction of the castle tower was built. During the war it miraculously survived the city-wide air raids. Major repair works gave the castle new glamor in 1997.<br>The castle tower is now entirely modern on the inside and even features an elevator for easier accessibility. It houses an informative museum about the castle's history and Toyotomi Hideyoshi.",
+                stores:
+                [
+                  {
+                    name:"Japanese Garden",
+                    items:
+                    [
+                      {name:"Photo spot of Osaka Castle", price:""}
+                    ]
+                  },
+                  {
+                    name:"Plum Groove",
+                    items:
+                    [
+                      {name:"Estimated to be a peak time for plum blossom", price:""}
+                    ]
+                  },
+                  {
+                    name:"Gokuraku-bashi Bridge",
+                    items:
+                    [
+                      {name:"Another spot to photograph Osaka Castle", price:""}
+                    ]
+                  }
+                ],
+                extras:"Peak plum blossom season"
+              },
+              {
+                name:"Shinsekai (新世界) / Tsutenkaku Tower",
+                description:"Shinsekai (新世界, lit. New World) is a district in Osaka that was developed before the war and then neglected in the decades afterwards. At the district's center stands Tsutenkaku Tower, the nostalgia-evoking symbol of Shinsekai. The area was developed into its current layout following the success of the 1903 National Industrial Exposition, which brought over five million people to the neighborhood. Shortly after the expo closed its doors, work began to improve and update Shinsekai.",
                 stores:[]
               },
               {
@@ -1737,19 +2165,32 @@ header {
                 ]
               },
               {
-                name:"Kuromon Market (09:00–17:00)",
-                description:"kalau sempat/nak singgah: lepas solat/before lunch",
-                stores:[]
-              },
-              {
-                name:"Shinsaibashi-suji Shopping Street (11:00–20:00)",
-                description:"",
-                stores:[]
-              },
-              {
-                name:"Dotonbori",
-                description:"",
-                stores:[]
+                name:"Minami (Namba)",
+                description:"Minami (ミナミ, South) is the southern downtown of Osaka. It is the city's most famous entertainment district and offers abundant dining and shopping choices.",
+                stores:
+                [
+                  {
+                    name:"Kuromon Market (黒門市場, Kuromon Ichiba) (09:00–17:00)",
+                    items:
+                    [
+                      {name:"A covered public market that stretches around 600 meters parallel to Sakaisujidori Street in the Minami area of Osaka. The market has about 150 shops that predominantly sell fish, meat and produce, with other shops also purveying traditional sweets and low priced clothes and homeware. The market dates back to the Edo Period, and today makes for an atmospheric place to stroll around and try street foods.<br><br>p/s: kalau sempat/nak singgah: lepas solat/before lunch", price:""}
+                    ]
+                  },
+                  {
+                    name:"Shinsaibashi-suji Shopping Arcade (11:00–20:00)",
+                    items:
+                    [
+                      {name:"Shinsaibashi Shopping Arcade and the surrounding Shinsaibashi area is Osaka's premier shopping center. Approximately 600 m long, this area is unique as it combines chain retail stores and trendy boutiques with expensive department stores and top designer fashion labels.", price:""}
+                    ]
+                  },
+                  {
+                    name:"Dotonbori",
+                    items:
+                    [
+                      {name:"One of Osaka's most popular tourist destinations, this street runs parallel to the Dotonbori canal. It is a popular shopping and entertainment district and also known as a food destination. At night it is lit by hundreds of neon lights and mechanized signs, including the famous Glico Running Man and Kani Doraku crab.",price:""}
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -1863,10 +2304,84 @@ header {
       }
 
 // Level 2: District -> Overview box, Transit (+ Train Times), Stops, Map, Notes
-      if (selectedDistrictIdx !== null) {
+      if (selectedDistrictIdx !== null) 
+      {
         const dist = day.districts[selectedDistrictIdx];
         const transport = dist.transport || { summary: dist.howToGetThere || "", trainTimes: [] };
         const notesList = dist.notes || dist.extras || [];
+
+        const isKyoto = currentDayIdx === 5 && dist.name === "Kyoto";
+        const isCentralKyoto = currentDayIdx === 6 && dist.name === "Central Kyoto";
+        
+        const stopsHtml = (dist.stops || []).length
+          ? (dist.stops || []).map
+          ((stop, i) => 
+            {
+              let optionHeader = "";
+              
+              if (isKyoto && i === 1) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:8px 0 6px;">
+                    <strong>Option 1:</strong> 
+                      Take a stroll through Shosei-en Garden
+                  </div>
+                 `;
+              } else if (isKyoto && i === 2) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    <strong>Option 2:</strong> 
+                      Explore the department stores within Kyoto Station
+                  </div>
+                `;
+              } else if (isKyoto && i === 3) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    <strong>Then,</strong> 
+                      Stop by the supermarket to grab some groceries and fresh seafoods
+                  </div>
+                `;
+              } else if (isKyoto && i === 4) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    A quick evening stroll, perhaps?
+                  </div>
+                `;
+              } else if (isCentralKyoto) {
+                if (i === 0) {
+                  optionHeader = `
+                    <div style="font-size:13px; color:#6b7280; margin:8px 0 6px;">
+                      <strong>Option 1:</strong> 
+                        Take a stroll inside the Kyoto Imperial Park and take a train to Kyoto Station
+                    </div>
+                  `;
+                } else if (i === 1) {
+                    optionHeader = `
+                      <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                        <strong>Option 2:</strong> 
+                          Explore Nishiki Market and walk to Kyoto Station, with an option of stopping by the Shōseien Garden along the way
+                      </div>
+                    `;
+                } else if (i === 2) {
+                    optionHeader = `
+                      <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                        <strong>End the day at:</strong> 
+                      </div>
+                    `;
+                }
+              }
+
+            return `
+              ${optionHeader}
+              <div class="card" onclick="selectStop(${i})">
+                <div>
+                  <h3>${stop.name}</h3>
+                  <p>${(stop.stores || []).length} store rec(s)</p>
+                </div>
+                <span class="arrow">›</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-box">No stops added yet.</div>`;
 
         el.innerHTML = `
           <button class="back-btn" onclick="goBack()">← Back to ${day.title}</button>
@@ -1899,18 +2414,8 @@ header {
             <div class="info-box">${transport.summary || "Add transit notes here."}</div>
           `}
 
-          <div class="section-title">Stops</div>
-          ${dist.stops && dist.stops.length ? dist.stops.map((s, i) => `
-            <div class="card" onclick="selectStop(${i})">
-              <div>
-                <h3>${s.name}</h3>
-                <p>${(s.stores || []).length} store rec(s)</p>
-              </div>
-              <span class="arrow">›</span>
-            </div>
-          `).join("") : `<div class="info-box">No stops added yet.</div>`}
-
           <div class="section-title">Map</div>
+          ${stopsHtml}
           ${dist.mapImage ? `
             <div class="map-card">
               <img
@@ -1943,7 +2448,11 @@ header {
           </div>
         `;
 
-        const districtsHtml = currentDayIdx === 1 ? `
+        let districtsHtml = "";
+
+        if (currentDayIdx === 1) {
+        districtsHtml = 
+        `
           <div class="section-title" style="margin-top:16px;">OPTION 1</div>
           <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
             Done with Kappabashi yesterday? Go to Ginza first, then finish the evening with a short visit to Asakusa.
@@ -1955,18 +2464,44 @@ header {
             Want a second round at Kappabashi? Go to Asakusa first, then Ginza at noon (it stays open till ~21:00).
           </div>
           ${[2, 3].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
-        ` : `
+        `;
+      } else if (currentDayIdx === 7) {
+        districtsHtml = 
+        `
+          <div class="section-title" style="margin-top:16px;">OPTION 1</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Explore the quiet residential village famous for its spring-fed household water channels.
+          </div>
+          ${[0, 1, 2].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 2</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Stay and explore more of Kyoto before continuing your journey to Osaka.
+          </div>
+          ${[3, 4].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 3</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Head early and enjoy an extra day in Osaka
+          </div>
+          ${[5].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+        `;
+      } else {
+        districtsHtml = 
+        `
           <div class="section-title">Neighborhoods / Districts</div>
           ${(day.districts || []).map((dist, i) => renderDistrictCard(dist, i)).join("")}
         `;
+      } 
+
         el.innerHTML = `
           <h2 style="margin-bottom:10px;">${day.title}</h2>
           <div class="info-box">
-          <div><strong>Weather:</strong> ${day.weather}</div>
-          <div><strong>Prayer Times:</strong> ${day.prayers}</div>
-          <div><strong>Lunch:</strong> ${day.lunch}</div>
+            <div><strong>Weather:</strong> ${day.weather}</div>
+            <div><strong>Prayer Times:</strong> ${day.prayers}</div>
+            <div><strong>Lunch:</strong> ${day.lunch}</div>
           </div>
-            ${districtsHtml}
+          ${districtsHtml}
         `;
     }
       render();
