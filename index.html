@@ -294,7 +294,8 @@ header {
                       {name:"Deposit: Suica", price:"¥500"}
                     ]
                   }
-                ]
+                ],
+                extras:""
               },
               {
                 name:"Car booking",
@@ -1220,7 +1221,7 @@ header {
               trainTimes:[],
               ticketFees: 
               [
-                { label: "Yamanote Line", amount: "¥720", note: "(¥160 x 4) + ¥80"},
+                { label: "Yamanote Line", amount: "¥720", note: "(¥160 x 4) + ¥80" },
                 { label: "Hanzomon OR Ginza Line", amount: "¥810", note: "(¥180 x 4) + ¥90" }
               ]
             },
@@ -1355,7 +1356,7 @@ header {
                 ticketFees: 
                 [
                   { label: "Oedo Line", amount: "¥1,260", note: "(¥280 x 4) + ¥140" },
-                  { label: "Fuji Excursion 15 Limited Express", amount: "¥10,470", note: "[Train fare: (¥2,390 x 4) + ¥1,190];<br>[Reservation for seats (reservation no.: E67940) are bought and paid: (¥1,620 x 4) + ¥910]"},
+                  { label: "Fuji Excursion 15 Limited Express", amount: "¥18,140", note: "[Train fare: (¥2,390 x 4) + ¥1,190];<br>[Reservation for seats (reservation no.: E67940) are bought and paid: (¥1,620 x 4) + ¥910]"},
                   { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160"}
                 ]
               },
@@ -1553,16 +1554,18 @@ header {
             overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
             transport:
             {
-              summary:"Kawaguchiko Station-Zendana-Gotemba Station: Kawaguchiko Station → Oshinohakkai<br>OR<br>Fujikko-go(Loop Shuttle): Kawaguchiko Station → Oshinohakkai)",
+              summary:"Kawaguchiko Station-Zendana-Gotemba: Kawaguchiko Station → Oshinohakkai<br>OR<br>Fujikko-go(Loop Shuttle): Kawaguchiko Station → Oshinohakkai<br>Kawaguchiko Station-Zendana-Gotemba: Oshinohakkai → Kawaguchiko Station<br>OR<br>Fujikko-go(Loop Shuttle): Oshinohakkai → Kawaguchiko Station<br>Fujikyuko Line: Kawaguchiko → Gekkōji",
               trainTimes:
               [
                 {depart: "12:45", arrive: "13:14", note: "Fujikko-go (Loop Shuttle (Right)) 29mins"},
-                {depart: "13:00", arrive: "13:23", note: "Kawaguchiko Station-Zendana-Gotemba Station 23mins"},
+                {depart: "13:00", arrive: "13:23", note: "Kawaguchiko Station-Zendana-Gotemba 23mins"},
                 {depart: "13:45", arrive: "14:14", note: "Fujikko-go (Loop Shuttle (Left)) 29mins"}
               ],
               ticketFees: 
               [
-                { label: "Fujikko-go(Loop Shuttle)", amount: "¥2,790", note: "(¥620 x 4) + ¥310" }
+                { label: "Fujikko-go(Loop Shuttle)", amount: "¥2,790", note: "(¥620 x 4) + ¥310" },
+                { label: "Kawaguchiko Station-Zendana-Gotemba", amount: "¥2,790", note: "(¥620 x 4) + ¥310" },
+                { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160"}
               ]
             },
             stops:
@@ -1628,7 +1631,7 @@ header {
               [
                 { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160" },
                 { label: "Fujikyu Express Highway Bus (Mishima Liner)", amount: "¥11,250", note: "(¥2,500 x 4) + ¥1250"},
-                { label: "JR Tokaido Shinkansen (Hikari)", amount: "¥49,990", note: "(¥11,110 x 4) + ¥5,550; belum masuk seat"}
+                { label: "JR Tokaido Shinkansen (Hikari)", amount: "¥49,990", note: "(¥11,110 x 4) + ¥5,550"}
               ]
             },
             stops:
@@ -1687,7 +1690,7 @@ header {
         weather: "8–10°C / 0–1°C",
         prayers: "Subuh ~05:29 · Syuruk ~06:53 · Zohor ~12:14 · Asar ~15:07 · Maghrib ~17:29 · Isyak ~18:51",
         lunch: "Halal Ramen Honolu Premier, Gion",
-        transportation: "",
+        transportation: "Option 1 (Kyoto Imperial Park): ¥2,925<br>Option 2 (Nishiki Market): ¥2,745",
         airbnb:
             {
               label: "Kyoto Airbnb - 樂 池之內町 梅 (Raku Ike-no-uchi-cho Ume)"
@@ -1905,7 +1908,8 @@ header {
               trainTimes:[],
               ticketFees: 
               [
-                { label: "Karasuma Line", amount: "", note: "" }
+                { label: "Karasuma Line (Marutamachi)", amount: "¥1,170", note: "(¥260 x 4) + ¥130" },
+                { label: "Karasuma Line (Shijō)", amount: "¥990", note: "(¥220 x 4) + ¥110" },
               ]
             },
             stops:
@@ -1983,7 +1987,7 @@ header {
             ]
           }
         ],
-        extras:"In season fruits: strawberries, mikan (mandarins), dekopons, and apples"
+        extras:"In-season fruits: strawberries, mikan (mandarins), dekopons, and apples"
       },
       {
         day: "Day 8",
@@ -1991,7 +1995,7 @@ header {
         weather: "8–10°C / 1–3°C",
         prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:11 · Asar ~15:07 · Maghrib ~17:31 · Isyak ~18:52",
         lunch: "GYUMON Kyoto",
-        transportation: "",
+        transportation: "¥12,825",
         airbnb:
             {
               label: "Osaka Airbnb - WANIWA RESIDENCE kuromon",
@@ -2019,16 +2023,15 @@ header {
             overview:"Harie village",
             transport:
             {
-              summary:"Kosei Line: Kyoto → Shin-Asahi<br>Kosei Line: Shin-Asahi → Kyoto",
+              summary:"Kosei Line: Kyoto → Shin-Asahi",
               trainTimes:
               [
                 {depart: "08:19", arrive: "09:05", note: "To Shin-Asahi (46mins)"},
-                {depart: "08:47", arrive: "09:30", note: "To Shin-Asahi (46mins)"},
-                {depart: "12:14", arrive: "12:58", note: "From Shin-Asahi (44mins)"}
+                {depart: "08:47", arrive: "09:30", note: "To Shin-Asahi (46mins)"}
               ],
               ticketFees: 
               [
-                { label: "Kosei Line", amount: "", note: "" }
+                { label: "Kosei Line", amount: "¥4,455", note: "(¥990 x 4) + ¥495" }
               ]
             },
             stops:
@@ -2055,14 +2058,14 @@ header {
             overview:"Lunch + Prayer before taking the train to Osaka",
             transport:
             {
-              summary:"",
+              summary:"Kosei Line: Shin-Asahi → Kyoto",
               trainTimes:
               [
-                {depart: ", arrive: ", note:""}
+                {depart: "12:14", arrive: "12:58", note: "From Shin-Asahi (44mins)"}
               ],
               ticketFees: 
               [
-                { label: "Kosei Line", amount: "", note: "" }
+                { label: "Kosei Line", amount: "¥4,455", note: "(¥990 x 4) + ¥495"}
               ]
             },
             stops:
@@ -2101,7 +2104,7 @@ header {
                 [
                   {
                     src:"images/GYUMON-kyoto.jpg",
-                    caption:""
+                    caption:"Menu GYUMON"
                   },
                 ]
               }
@@ -2123,8 +2126,8 @@ header {
               ],
               ticketFees: 
               [
-                { label: "Karasuma Line", amount: "", note: "" },
-                { label: "Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line", amount: "", note: ""}
+                { label: "Karasuma Line", amount: "¥990", note: "(¥220 x 4) + ¥110" },
+                { label: "Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line", amount: "¥2,925", note: "(¥650 x 4) + ¥325"}
               ]
             },
             stops:
@@ -2362,7 +2365,7 @@ header {
         weather: "9–10°C / 2–3°C",
         prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:12 · Asar ~15:09 · Maghrib ~17:32 · Isyak ~18:52",
         lunch: "Best Halal Ramen Marhaba!",
-        transportation: "",
+        transportation: "¥1,740",
         airbnb:
             {
               label: "Osaka Airbnb - WANIWA RESIDENCE kuromon"
@@ -2383,7 +2386,8 @@ header {
               ],
               ticketFees: 
               [
-                { label: "Sakaisuji Line", amount: "", note: "" }
+                { label: "Sakaisuji/Chuo Line", amount: "¥840", note: "(¥190 x 4) + ¥80" },
+                { label: "Osaka Loop Line", amount: "¥900", note: "(¥200 x 4) + ¥100" },
               ]
             },
             stops:
@@ -2478,6 +2482,19 @@ header {
             ]
           }
         ]
+      },
+      {
+        day: "Day 10",
+        title: "KIX → KUL (7 February - Sunday)",
+        weather: "9–10°C / 2–3°C",
+        prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:12 · Asar ~15:09 · Maghrib ~17:32 · Isyak ~18:52",
+        lunch: "",
+        transportation: "RM557.13 (PAID): Car booked at 04:00",
+        airbnb:
+            {
+              label: ""
+            },
+        districts: []
       }
     ];
 
