@@ -1,0 +1,2838 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan 2027</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", 'Times New Roman', Times, serif, sans-serif;
+      background: #f3f4f6;
+      color: #C91F37;
+      padding-bottom: 40px;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #ffffff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.06);
+    }
+header {
+      background: #c91f37;
+      color: #ffffff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .tab {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #c91f37;
+      color: #ffffff;
+      border-color: #c91f37;
+    }
+    main { padding: 16px; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .info-box strong { color: #0f172a; }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin: 16px 0 8px;
+    }
+    .info-box a,
+    .card a {
+      color: #1267dd;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .card:hover { background: #f1f5f9; }
+    .card-static { cursor: default; display: block; }
+    .card-static:hover { background: #ffffff; }
+    .card h3 { font-size: 15px; margin-bottom: 3px; }
+    .card p { font-size: 13px; color: #64748b; }
+    .arrow { color: #94a3b8; font-size: 18px; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13px;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .price { font-weight: 600; color: #0f766e; white-space: nowrap; margin-left: 8px; }
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 12px;
+}
+.subtab {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.subtab.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+.time-row:last-child { border-bottom: none; }
+.time-pair { font-weight: 700; color: #0f172a; }
+.time-note { color: #64748b; font-size: 12px; margin-top: 2px; }
+.map-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.map-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+.map-caption {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 8px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  background: #ffffff;
+}
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Japan 2027</h1>
+    </header>
+    <div id="tabs" class="tabs"></div>
+    <main id="content"></main>
+  </div>
+
+  <script>
+    // === YOUR TRIP DATA (edit or add days/stops here!) ===
+    const tripData = 
+    [
+      {
+        day: "Day 1",
+        title: "TOKYO (29 January - Friday)",
+        weather: "9–10°C / 1–4°C",
+        prayers: "Subuh ~05:16 · Syuruk ~06:43 · Zohor ~11:54 · Asar ~14:44 · Maghrib ~17:06 · Isyak ~18:28",
+        lunch: "Asakusa Sushi Ken",
+        transportation: "RM 365.20 (PAID)",
+        airbnb:
+            {
+              label: "Tokyo Airbnb - ALTERNA Kuramae",
+              details:
+              {
+                address: "Japan, 〒130-0004 Tokyo, Sumida City, Honjo, 1 Chome−35−35 オルタナ蔵前",
+                mapUrl: "https://maps.app.goo.gl/jo5LnjFerWWQQVaT8",
+                checkIn: "16:00",
+                checkOut: "10:00",
+                notes:
+                [
+                  "Reservation number: HMMBE8SX53",
+                  "<a href='https://guest-mobile.checkin.m2msystems.cloud/online' target='_blank' rel='noopener noreferrer'>Pre-registration link</a>",
+                  "Check-in instructions: will be given once registered",
+                  "Wi-Fi: username / password"
+                ]
+              }
+            },
+        districts: 
+        [
+          {
+            name: "Narita Airport (NRT)",
+            overview: "Narita Airport Terminal 2",
+            transport: 
+            {
+              summary: "KUL (Terminal 1) → NRT (Terminal 2)",
+              trainTimes: 
+              [
+                { depart: "00:10", arrive: "08:25", note: "7hrs 15mins"}
+              ],
+              ticketFees: 
+              [
+                { label: "", amount: "", note: "" }
+              ]
+            },
+            stops: 
+            [
+              {
+                name:"Breakfast",
+                description:"at 4F, Terminal 2 Main Building",
+                stores:
+                [
+                  {
+                    name:"La Toque (ラ・トック)",
+                    items:
+                    [
+                      {name:"Japanese Curry Rice With Big Chicken Cutlet", price:"¥1,591"}
+                    ]
+                  },
+                  {
+                    name:"Sojibou",
+                    items:
+                    [
+                      {name:"Sojibo Set", price:"¥1,100"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/sojibo-set.jpg",
+                    caption:"Sojibo Set"
+                  }
+                ]
+              },
+              {
+                name:"JR EAST Travel Service Center - Narita Airport Terminal 2·3",
+                description:"at B1F Terminal 2 Main Building",
+                stores:
+                [
+                  {
+                    name:"Buy Child Welcome Suica cards here",
+                    items:
+                    [
+                      {name:"Deposit: Welcome Suica", price:"¥0"},
+                      {name:"Deposit: Suica", price:"¥500"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Car booking",
+                description:"booked via Trip.com",
+                stores:[],
+                images:
+                [
+                  {
+                    src:"images/NRT.1.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.2.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.3.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.4.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.5.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.6.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.7.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.7.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.8.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.9.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.10.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.11.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/NRT.12.jpg",
+                    caption:""
+                  },
+                ], 
+                extras: [""]
+              }
+            ],
+            mapImage: "images/NRT-asakusa.jpg",
+            mapCaption: "NRT to Asakusa",
+            extras: 
+            [
+              "Check <a href='https://www.narita-airport.jp/en/map/?bearing=59.5&zoom=14.5&pitch=0&lat=35.773247596169966&lng=140.38878444081' target='_blank' rel='noopener noreferrer'>Narita Airport Map</a> for direction within the building.",
+              "Buy Child Welcome Suica & regular Suica cards and top-up"
+            ]
+          },
+          {
+            name: "Asakusa",
+            overview: "Old Tokyo shitamachi atmosphere around Senso-ji, Nakamise-dori",
+            transport: 
+            {
+              summary: "Booked a car via Trip.com",
+              trainTimes: 
+              [
+                { depart: "09:55", arrive: "11:00", note: "90 mins after arrival"}
+              ],
+              ticketFees:
+              [
+                { label: "Booking no: ", amount: "RM 365.20", note: "PAID (Trip.com)"}
+              ]
+            },
+            stops: 
+            [
+              {
+                name: "Luggage Storage",
+                description: "Booked via BOUNCE Airbnb",
+                stores: 
+                [
+                  {
+                    name: "Near the Exit A4 (Asakusa Gyukatsu sub-branch)",
+                    items: 
+                    [
+                      { name: "luggage storage", price: "¥(750 x 4)-450=¥2550" }
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"",
+                    caption:""
+                  }
+                ],
+              },
+              {
+                name: "Lunch + Prayer: Asakusa Sushi Ken",
+                description: "Prayer space: 2nd floor; if unavailable, proceed to SALAM OMIYAGE ASAKUSA (3min 220m)",
+                stores: 
+                [
+                  {
+                    name: "Asakusa Sushi Ken: Lunch Menu",
+                    items: 
+                    [
+                      {name:"Nigiri Sushi (10 pieces)", price: "¥1,800"},
+                      {name:"Tuna & Salmon Sushi (10 pieces)", price:"¥2,800"},
+                      {name:"Salmon Rice Bowl", price:"¥3,000"},
+                      {name:"Tempura & Sashimi Set (includes rice)", price:"¥2,500"},
+                      {name:"Sashimi Rice Bowl", price:"¥2,000"}
+                    ]
+                  },
+                  {
+                    name:"OR Wagyu Yakiniku Panga Asakusa: Lunch Menu",
+                    items:
+                    [
+                      {name:"Yakiniku Gozen + Ramen (Chilled Soy Milk Tantan Ramen or Shio Ramen) + drink + dessert", price:"¥2,980"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/asakusa-sushi-lunch-menu.jpg",
+                    caption:"Asakusa Sushi Ken Lunch Menu",
+                  },
+                  {
+                    src:"images/yakiniku-panga-lunch-menu.jpg",
+                    caption:"Wagyu Yakiniku Panga Asakusa Lunch Menu"
+                  }
+                ],
+              },
+              {
+                name: "UNIQLO (10:00-20:00)",
+                description: "quick stop to buy winter clothing",
+                stores: []
+              },
+              {
+                name:"Kappabashi-dori (Kitchen Supply Town) (10:00-17:00)",
+                description:"a shopping street (shotengai) selling Japanese knives, ceramics, and kitchenware",
+                stores:[]
+              },
+              {
+                name:"Asakusa Umegen (10:00-18:00)",
+                description:"a historic, handmade wagashi shop serving classic Japanese sweets, such as kintsuba (azuki-bean confection), anko-maki (rolled pancake with red bean paste), aburi-imo (flame-seared/toasted sweet potato), ogura kinka, imo amanatto, mitarashi grilled mochi, and ishigoromo",
+                stores:
+                [
+                  {
+                    name: "6-variety assortment bag",
+                    items:
+                    [
+                      { name: "kintsuba, anko-maki, aburi-imo, ogura kinka, imo amanatto, mitarashi grilled mochi, ishigoromo", price: "¥1,000" }
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Nakamise-dori: Kaminarimon Gate → Senso-ji Hozomon Gate",
+                description:"one of Japan's oldest shopping streets dating back to the 17th century",
+                stores:[]
+              },
+              {
+                name:"Snacks & Drinks",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"FUGLEN ASAKUSA",
+                    items:
+                    [
+                      {name:"coffee", price:""}
+                    ]
+                  },
+                  {
+                    name:"Warabimochi Motoko",
+                    items:
+                    [
+                      {name:"a chilled, jelly-like Japanese sweet (wagashi) traditionally made from bracken starch (warabiko), sugar, and water, then dusted in nutty toasted soybean flour (kinako)", price:"¥450 (4 pcs); ¥750 (10 pcs)"}
+                    ]
+                  },
+                  {
+                    name:"Hatoya's Vegan Fruit Sandwiches",
+                    items:
+                    [
+                      {name:"Strawberry Sandwich", price:"¥800"},
+                      {name:"Kiwi Sandwich", price:"¥800"},
+                      {name:"Pineapple Sandwich", price:"¥700"},
+                      {name:"Shine Muscat Sandwich", price:"¥1,000"},
+                      {name:"Matcha Soy Latte", price:"¥600"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/FUGLEN-ASAKUSA.1.jpg",
+                    caption:"FUGLEN ASAKUSA coffee prices",
+                  },
+                  {
+                    src:"images/FUGLEN-ASAKUSA.2.jpg",
+                    caption:"FUGLEN ASAKUSA coffee prices"
+                  }
+                ],
+              },
+              {
+                name: "Halal Souvenir Shops",
+                description: "souvenir shops selling wide varieties of curated halal products",
+                stores: 
+                [
+                  {
+                    name:"SALAM OMIYAGE ASAKUSA (10:30-18:00)",
+                    items:
+                    [
+                      {name:"Honolu Halal Ramen", prices:"¥350–¥400"},
+                      {name:"mochi & wagashi", prices:"¥350–¥1,800"},
+                      {name:"rice crackers", price:"¥650"},
+                      {name:"green tea, matcha, dashi packs", price:"¥500–¥1,500"}
+                    ]
+                  },
+                  {
+                    name:"HALAL-YA ASAKUSA (11:00-17:00)",
+                    items:
+                    [
+                      {name:"souvenir shop selling curated halal products", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name: "Asakusa Culture Tourist Information Center",
+                description: "photo spot at their observation deck on 8F (09:00-22:00) + stamp",
+                stores: []
+              },
+              {
+                name:"Ginza Karen (10:00-22:00)",
+                description:"a store selling budget-friendly casual totes, mini shoulder bags (Legato Largo styles), anello backpacks, suitcases & luggage",
+                stores:[]
+              },
+              {
+                name:"Matsumoto Kiyoshi Asakusa (09:00-23:00)",
+                description:"drugstore/pharmacy",
+                stores:
+                [
+                  {name:"Lion Kyusoku Jikan Cooling Gel Pad for Foot", price:"¥600–¥800"},
+                  {name:"Nichiban Roihi-Tsuboko Pain Relief Point Patches", price:"¥800–¥1,200"}
+                ],
+                images:
+                [
+                  {
+                    src:"images/cooling-gel-pad-for-foot.jpg",
+                    caption:"Cooling gel pad for foot"
+                  },
+                  {
+                    src:"images/pain-relief-point-patches.jpg",
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
+                  }
+                ], 
+                extras: ["Pick up Child Welcome Suica at Narita Airport (with passport)"]
+              }
+            ]
+          },
+          {
+            name: "Kuramae",
+            overview: "",
+            transport: 
+            {
+              summary: "Walk",
+              trainTimes: [],
+              ticketFees: []
+            },
+            stops:
+            [
+              {
+                name:"Supermarket",
+                description:"fresh produce, cooking essentials",
+                stores:
+                [
+                  {
+                    name:"Summit Ryogoku Ishiwara Store (09:00-00:00)",
+                    items:
+                    [
+                      {name:"", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name: "Nakamura Tea Life Store (12:00-18:00)",
+                description: "a family-run organic Japanese tea shop serving as the direct-sale outpost for a Shizuoka tea farm that has grown tea since 1919",
+                stores: []
+              },
+              {
+                name: "Coffee Wrights Kuramae (11:00-16:00)",
+                description: "A specialty micro-roastery and minimalist café inside a renovated building where you can sample beans at the counter or buy freshly roasted bags by weight (Fri: 11:00-16:00; Sat-Sun: 10:00-17:30)",
+                stores:
+                [
+                  {name:"Single-origin hand-drip pour-overs (hot/iced", price: "¥680)"},
+                  {name:"cold brew", price:"¥650"},
+                  {name:"Americano", price:"¥550"},
+                  {name:"café latte + oat milk", price: "¥680 + ¥100"}
+                ]
+              },
+              {
+                name: "Atomiyosowaka Kuramae (09:30-16:30)",
+                description: "A cozy, two-story 100% vegan and gluten-free rice-flour bakery and café made without wheat, eggs, dairy, white sugar, or alcohol.",
+                stores:
+                [
+                  {name:"Cinnamon roll muffins, azuki & milk-coffee muffins, carrot cake, hojicha or matcha fermented bean-paste cakes, okara & rice-flour donuts, banana/corn bread, spiced cookies, and savory vegetable/soy-meat brunch plates or bagel meals", price:""},
+                  {name:"Black coffee, oat milk and soy milk lattes, and iced or hot teas", price:""}
+                ]
+              },
+              {
+                name: "kakimori (11:00-18:00)",
+                description: "Kuramae’s flagship stationery workshop where you pick your own cover, 30+ types of paper, rings, and clasps to have a custom notebook bound on the spot (plus custom ink mixing upstairs at Inkstand)",
+                stores: []
+              },
+              {
+                name: "JIYUCHO (自由丁) (13:00-18:00)",
+                description: "A quiet, poetic letter-writing café and book-exchange lounge where visitors write a Tomoshibi Letter mailed to their future self one year later (international shipping available) (Fri: 13:00-18:00; Sat-Sun: 10:00-20:00)",
+                stores:
+                [
+                  {name:"A Cup of Letter: curated poem/essay + original coffee/Japanese green tea/black tea", price:"¥880"},
+                  {name:"Tomobishi Letter", price:""},
+                  {name:"Book Exchange", price:"¥550"}
+                ]
+              },
+              {
+                name: "NECOREPA STORE 蔵前店",
+                description: "A cat-themed leather goods boutique run by Necorepublic, where purchases support cat rescue initiatives in Japan (Fri: 12:00-14:00, 15:00-20:00; Sat-Sun: 11:00-18:00)",
+                stores:
+                [
+                  {name:"handmade vegetable-tanned leather Neco Basket cat-silhoutte totes", price:"¥17,380"},
+                  {name:"cat-shaped smart key cases", price:"¥4,290"},
+                  {name:"U-shaped mini wallets", price:"¥16,280"}
+                ]
+              },
+              {
+                name: "REN Kuramaeten (12:00-18:00)",
+                description: "a Tokyo leather brand known for unlined, ultra-lightweight bags that celebrate natural leather grain and texture (Fri: 12:00-18:00; Sat-SUn: 11:00-18:00)",
+                stores: [],
+                extras: ["Careful of pigskin products",]
+              },
+              {
+                name: " KONCENT (Komagata Honten) (11:00-19:00)",
+                description: "A bright, gallery-like flagship store for Japanese design consultancy h concept, showcasing clever everyday products crafted by regional Japanese makers",
+                stores: []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 2",
+        title: "TOKYO (30 January - Saturday)",
+        weather: "9–10°C / 1–3°C",
+        prayers: "Subuh ~05:15 · Syuruk ~06:42 · Zohor ~11:54 · Asar ~14:45 · Maghrib ~17:07 · Isyak ~18:29",
+        lunch: "Tendon Itsuki Ginza",
+        transportation: "Option 1: ¥1890; Option 2: ¥945",
+        airbnb:
+            {
+              label: "Tokyo Airbnb - ALTERNA Kuramae",
+            },
+        districts:
+        [
+          {
+            name: "1. Ginza",
+            overview: "Option 1: Ginza → Asakusa",
+            transport:
+            {
+              summary: "Ginza Line: Asakusa → Kyobashi (Platform 1) (15 mins)",
+              trainTimes: 
+              [
+                { depart: "08:15", arrive: "08:32", note: "17mins (9 stops)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Ginza Line", amount: "¥945", note: "(¥210 x 4) + ¥105" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Tokyo Station",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Marunouchi Tokyo Station Square",
+                    items:
+                    [
+                      {name:"photo spot overlooking Tokyo Station, with the Imperial Palace in the opposite direction", price:""}
+                    ]
+                  },
+                  {
+                    name:"TRAVELER'S FACTORY STATION (10:00–21:00)",
+                    items:
+                    [
+                      {name:"", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Ginza Loft (11:00–21:00)",
+                description:"lifestyle and variety store inside Ginza Velvia-kan from 1F-6F<br>tax-free counter closes 30mins earlier)",
+                stores:[]
+              },
+              {
+                name:"MUJI Ginza (11:00–21:00)",
+                description:"MUJI global flagship store",
+                stores:[]
+              },
+              {
+                name:"Feiler Ginza (10:30–20:00)",
+                description:"a German brand famous for thick, velvety-soft cotton chenille textiles, including handkerchiefs, pouches, bags, and gift accessories with seasonal and flagship-only designs",
+                stores:[]
+              },
+              {
+                name:"Seiko House Ginza",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Seiko Dream House (11:00–21:00)",
+                    items:[]
+                  },
+                  {
+                    name:"Seiko Clock Tower",
+                    items:[]
+                  }
+                ]
+              },
+              {
+                name:"Kanadaya (金田屋) (11:00-20:00)",
+                description:"a modern Japanese sweets shop and café best known for decorative fruit daifuku, seasonal kakigori, and drinkable daifuku<br> EXITMELSA shopping mall on the 1st floor (ground level) in the GINZA SWEETS MARCH dessert zone",
+                stores:
+                [
+                  {
+                    name:"",
+                    items:
+                    [
+                      {name:"decorative fruit daifuku", price:"¥800–¥1,200"},
+                      {name:"kakigori", price:"¥1,480–¥1,680"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"UNIQLO",
+                description:"UNIQLO flagship store",
+                stores:[]
+              },
+              {
+                name:"Lunch + Prayer: Tendon Itsuki Ginza & Matsuya",
+                description:"Tendon Itsuki Ginza: 2F, GINZA INZ 1 (銀座インズ1); last order at 15:30<br>Matsuya Ginza: prayer room at the rooftop",
+                stores:
+                [
+                  {
+                    name:"Tendon Itsuki Ginza",
+                    items:
+                    [
+                      {name: "halal tempura", price:"¥1,400–¥1,800"}
+                    ]
+                  },
+                  {
+                    name:"Matsuya Ginza (11:00-20:00)",
+                    items:
+                    [
+                      {name:"prayer room is located on the rooftop", price:""}
+                    ]
+                  }
+                ]
+              },
+            ]
+          },
+          {
+            name: "1. Asakusa",
+            overview: "Option 1: Ginza → Asakusa",
+            transport:
+            {
+              summary: "Asakusa Line: Higashi-ginza (Platform 2) → Asakusa (Platform 2) (11 mins)",
+              trainTimes: [],
+              ticketFees: 
+              [
+                { label: "Asakusa Line", amount: "¥945", note: "(¥210 x 4) + ¥105" }
+              ]
+            },
+            stops:
+            [    
+              {
+                name:"Kappabashi-dori (Kitchen Supply Town) (10:00-17:00)",
+                description:"a shopping street (shotengai) selling Japanese knives, ceramics, and kitchenware",
+                stores:[]
+              },
+              {
+                name:"Asakusa Umegen (10:00-18:00)",
+                description:"a historic, handmade wagashi shop serving classic Japanese sweets, such as kintsuba (azuki-bean confection), anko-maki (rolled pancake with red bean paste), aburi-imo (flame-seared/toasted sweet potato), ogura kinka, imo amanatto, mitarashi grilled mochi, and ishigoromo",
+                stores:
+                [
+                  {
+                    name: "6-variety assortment bag",
+                    items:
+                    [
+                      { name: "kintsuba, anko-maki, aburi-imo, ogura kinka, imo amanatto, mitarashi grilled mochi, ishigoromo", price: "¥1,000" }
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Nakamise-dori: Kaminarimon Gate → Senso-ji Hozomon Gate",
+                description:"one of Japan's oldest shopping streets dating back to the 17th century",
+                stores:[]
+              },
+              {
+                name:"Snacks & Drinks",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"FUGLEN ASAKUSA",
+                    items:
+                    [
+                      {name:"coffee", price:""}
+                    ]
+                  },
+                  {
+                    name:"Warabimochi Motoko",
+                    items:
+                    [
+                      {name:"a chilled, jelly-like Japanese sweet (wagashi) traditionally made from bracken starch (warabiko), sugar, and water, then dusted in nutty toasted soybean flour (kinako)", price:"¥450 (4 pcs); ¥750 (10 pcs)"}
+                    ]
+                  },
+                  {
+                    name:"Hatoya's Vegan Fruit Sandwiches",
+                    items:
+                    [
+                      {name:"Strawberry Sandwich", price:"¥800"},
+                      {name:"Kiwi Sandwich", price:"¥800"},
+                      {name:"Pineapple Sandwich", price:"¥700"},
+                      {name:"Shine Muscat Sandwich", price:"¥1,000"},
+                      {name:"Matcha Soy Latte", price:"¥600"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/FUGLEN-ASAKUSA.1.jpg",
+                    caption:"FUGLEN ASAKUSA coffee prices",
+                  },
+                  {
+                    src:"images/FUGLEN-ASAKUSA.2.jpg",
+                    caption:"FUGLEN ASAKUSA coffee prices"
+                  }
+                ],
+              },
+              {
+                name: "Halal Souvenir Shops",
+                description: "souvenir shops selling wide varieties of curated halal products",
+                stores: 
+                [
+                  {
+                    name:"SALAM OMIYAGE ASAKUSA (10:30-18:00)",
+                    items:
+                    [
+                      {name:"Honolu Halal Ramen", prices:"¥350–¥400"},
+                      {name:"mochi & wagashi", prices:"¥350–¥1,800"},
+                      {name:"rice crackers", price:"¥650"},
+                      {name:"green tea, matcha, dashi packs", price:"¥500–¥1,500"}
+                    ]
+                  },
+                  {
+                    name:"HALAL-YA ASAKUSA (11:00-17:00)",
+                    items:
+                    [
+                      {name:"souvenir shop selling curated halal products", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name: "Asakusa Culture Tourist Information Center",
+                description: "photo spot at their observation deck on 8F (09:00-22:00) + stamp",
+                stores: []
+              },
+              {
+                name:"Ginza Karen (10:00-22:00)",
+                description:"a store selling budget-friendly casual totes, mini shoulder bags (Legato Largo styles), anello backpacks, suitcases & luggage",
+                stores:[]
+              },
+              {
+                name:"Matsumoto Kiyoshi Asakusa (09:00-23:00)",
+                description:"drugstore/pharmacy",
+                stores:
+                [
+                  {name:"Lion Kyusoku Jikan Cooling Gel Pad for Foot", price:"¥600–¥800"},
+                  {name:"Nichiban Roihi-Tsuboko Pain Relief Point Patches", price:"¥800–¥1,200"}
+                ],
+                images:
+                [
+                  {
+                    src:"images/cooling-gel-pad-for-foot.jpg",
+                    caption:"Cooling gel pad for foot"
+                  },
+                  {
+                    src:"images/pain-relief-point-patches.jpg",
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
+                  }
+                ], 
+                extras: ["list down nak beli apa"]
+              }
+            ]
+          },
+          {
+            name: "2. Asakusa",
+            overview: "Option 2: Asakusa → Ginza",
+            transport:
+            {
+              summary: "Walk",
+              trainTimes: [],
+              ticketFees: []
+            },
+            stops:
+            [
+              {
+                name:"Nakamise-dori: Kaminarimon Gate → Senso-ji Hozomon Gate",
+                description:"one of Japan's oldest shopping streets dating back to the 17th century",
+                stores:[]
+              },
+              {
+                name:"Kappabashi-dori (Kitchen Supply Town) (10:00-17:00)",
+                description:"a shopping street (shotengai) selling Japanese knives, ceramics, and kitchenware",
+                stores:[]
+              },
+              {
+                name:"Asakusa Umegen (10:00-18:00)",
+                description:"a historic, handmade wagashi shop serving classic Japanese sweets, such as kintsuba (azuki-bean confection), anko-maki (rolled pancake with red bean paste), aburi-imo (flame-seared/toasted sweet potato), ogura kinka, imo amanatto, mitarashi grilled mochi, and ishigoromo",
+                stores:
+                [
+                  {
+                    name: "6-variety assortment bag",
+                    items:
+                    [
+                      { name: "kintsuba, anko-maki, aburi-imo, ogura kinka, imo amanatto, mitarashi grilled mochi, ishigoromo", price: "¥1,000" }
+                    ]
+                  }
+                ]
+              },
+              {
+                name: "...Halal Souvenir Shops",
+                description: "souvenir shops selling wide varieties of curated halal products",
+                stores: 
+                [
+                  {
+                    name:"SALAM OMIYAGE ASAKUSA (10:30-18:00)",
+                    items:
+                    [
+                      {name:"Honolu Halal Ramen", prices:"¥350–¥400"},
+                      {name:"mochi & wagashi", prices:"¥350–¥1,800"},
+                      {name:"rice crackers", price:"¥650"},
+                      {name:"green tea, matcha, dashi packs", price:"¥500–¥1,500"}
+                    ]
+                  },
+                  {
+                    name:"HALAL-YA ASAKUSA (11:00-17:00)",
+                    items:
+                    [
+                      {name:"souvenir shop selling curated halal products", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name: "Asakusa Culture Tourist Information Center",
+                description: "photo spot at their observation deck on 8F (09:00-22:00) + stamp",
+                stores: []
+              },
+              {
+                name:"Ginza Karen (10:00-22:00)",
+                description:"a store selling budget-friendly casual totes, mini shoulder bags (Legato Largo styles), anello backpacks, suitcases & luggage",
+                stores:[]
+              },
+              {
+                name:"Matsumoto Kiyoshi Asakusa (09:00-23:00)",
+                description:"drugstore/pharmacy",
+                stores:
+                [
+                  {name:"Lion Kyusoku Jikan Cooling Gel Pad for Foot", price:"¥600–¥800"},
+                  {name:"Nichiban Roihi-Tsuboko Pain Relief Point Patches", price:"¥800–¥1,200"}
+                ],
+                images:
+                [
+                  {
+                    src:"images/cooling-gel-pad-for-foot.jpg",
+                    caption:"Cooling gel pad for foot"
+                  },
+                  {
+                    src:"images/pain-relief-point-patches.jpg",
+                    caption:"1. Yellow/Red 2.8cm (spicy warming) for neck, shoulders, foot<br>2. Yellow/Red 3.9cm (spicy warming) for lower back, waist<br>3. Blue/White 2.8cm (menthol cooling) for hot soles, ankles, joints",
+                  }
+                ], 
+                extras: ["list down nak beli apa"]
+              }
+            ]
+          },
+          {
+            name: "2. Ginza",
+            overview: "Option 2: Asakusa → Ginza",
+            transport:
+            {
+              summary: "Ginza Line: Tawaramachi (Platform 1) → Ginza (Platform 1) (15 mins)<br><br>Ginza Line: Ginza (Platform 2) → Asakusa (17min)",
+              trainTimes: [],
+              ticketFees: 
+              [
+                { label: "Ginza Line", amount: "¥945", note: "(¥210 x 4) + ¥105" }
+              ]
+            },
+            stops:
+            [             
+              {
+                name:"Lunch + Prayer: Tendon Itsuki Ginza & Matsuya",
+                description:"Tendon Itsuki Ginza: 2F, GINZA INZ 1 (銀座インズ1); last order at 15:30<br>Matsuya Ginza: prayer room at the rooftop",
+                stores:
+                [
+                  {
+                    name:"Tendon Itsuki Ginza",
+                    items:
+                    [
+                      {name: "halal tempura", price:"¥1,400–¥1,800"}
+                    ]
+                  },
+                  {
+                    name:"Matsuya Ginza (11:00-20:00)",
+                    items:
+                    [
+                      {name:"prayer room is located on the rooftop", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Ainz & Tulpe",
+                description:"Cosmetic store located at the entrance of GINZA INZ 1",
+                stores:[]
+              },
+              {
+                name:"Ginza Loft (11:00–21:00)",
+                description:"lifestyle and variety store inside Ginza Velvia-kan from 1F-6F<br>tax-free counter closes 30mins earlier)",
+                stores:[]
+              },
+              {
+                name:"MUJI Ginza (11:00–21:00)",
+                description:"MUJI global flagship store",
+                stores:[]
+              },
+              {
+                name:"Feiler Ginza (10:30–20:00)",
+                description:"a German brand famous for thick, velvety-soft cotton chenille textiles, including handkerchiefs, pouches, bags, and gift accessories with seasonal and flagship-only designs",
+                stores:[]
+              },
+              {
+                name:"Seiko House Ginza",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Seiko Dream House (11:00–21:00)",
+                    items:[]
+                  },
+                  {
+                    name:"Seiko Clock Tower",
+                    items:[]
+                  }
+                ]
+              },
+              {
+                name:"Kanadaya (金田屋) (11:00-20:00)",
+                description:"a modern Japanese sweets shop and café best known for decorative fruit daifuku, seasonal kakigori, and drinkable daifuku<br> EXITMELSA shopping mall on the 1st floor (ground level) in the GINZA SWEETS MARCH dessert zone",
+                stores:
+                [
+                  {
+                    name:"",
+                    items:
+                    [
+                      {name:"decorative fruit daifuku", price:"¥800–¥1,200"},
+                      {name:"kakigori", price:"¥1,480–¥1,680"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"UNIQLO (11:00–21:00)",
+                description:"UNIQLO flagship store",
+                stores:[]
+              },
+              {
+                name:"GU (11:00–21:00)",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"GINZA 6 (10:30–21:00)",
+                description:"a shopping mall with Tsutaya Books at its 6th floor",
+                stores:
+                [
+                  {
+                    name:"Tsutaya Books",
+                    items:
+                    [
+                      {name:"J-scent perfumes", price:"¥4,500–¥5,000"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Tsuboyaki-imo (12:00–18:00)",
+                description:"sweet potatoes roasted in traditional clay pots",
+                stores:
+                [
+                  {name:"", price:"¥1,200 (whole), ¥650 (half)"}
+                ]
+              }
+            ],
+            extras: [""]
+          },  
+        ]
+      },
+      {
+        day: "Day 3",
+        title: "TOKYO (31 January - Sunday)",
+        weather: "9–10°C / 1–3°C",
+        prayers: "Subuh ~05:15 · Syuruk ~06:41 · Zohor ~11:54 · Asar ~14:45 · Maghrib ~17:08 · Isyak ~18:29",
+        lunch: "Halal Wagyu Stall",
+        transportation: "Option 1: ¥2,880; Option 2: ¥2,790",
+        airbnb:
+            {
+              label: "Tokyo Airbnb - ALTERNA Kuramae",
+            },
+        districts:
+        [
+          {
+            name: "Yoyogi",
+            overview: "",
+            transport:
+            {
+              summary: "Oedo Line: Kuramae (platform 2) → Yoyogi (Platform 2)",
+              trainTimes: 
+              [
+                { depart: "08:13", arrive: "08:47", note: "34 mins (15 stops)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Oedo Line", amount: "¥1,260", note: "(¥280 x 4) + ¥140" }
+              ]
+            },
+            stops: 
+            [
+              {
+                name:"Meiji Jingu",
+                description:"walk through the park from Kitasando torii → Nino torii → Sanno torii → Meiji Jingu → Ichino torii for ~1hr",
+                stores:[]
+              }
+            ]
+          },
+          {
+            name:"Harajuku/Omotensandō",
+            overview:"Option 1: Walk along Takeshita Street & Omotesandō → Shibuya Scramble Square",
+            transport:
+            {
+              summary:"walk along Takeshita Street towards Omotensandō",
+              trainTimes:[],
+              ticketFees:[]
+            },
+            stops:
+            [
+              {
+                name:"LUKE'S LOBSTER 原宿エアストリーム (10:00-21:00)",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Lobster roll",
+                    items:
+                    [
+                      {name:"Small", price:"¥1,950"},
+                      {name:"Light", price:"¥2,980"},
+                      {name:"Regular", price:"¥4,470"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"The Matcha Tokyo",
+                description:"matcha; 11:00-18:50",
+                stores:[]
+              },
+              {
+                name:"Imabari Towel Minami Aoyama Store",
+                description:"on the 2nd floor of FROM-1st building; 10:30-19:00",
+                stores:[]
+              }
+            ]
+          },
+          {
+            name:"Shibuya",
+            overview:"Option 1: Harajuku & Omotesandō → Shibuya Scramble Square via:<br>1. Walking (22min 1.6km)<br>2. Walk to Omotesandō Station (8min 400m) & ride the Hanzomon OR Ginza Line to Shibuya Station<br><br>OR<br><br>Option 2: From entrance of Takeshita street → Shibuya Scramble Square via:<br>1. Yamanote Line: Harajuku (Platform 1) → Shibuya (Platform 2): 2min<br>2. Walking (23min 1.7km)",
+            transport:
+            {
+              summary:"Hanzomon OR Ginza Line: Omotesandō → Shibuya (2-3mins)<br><br>OR<br><br>Yamanote Line: Harajuku (Platform 1) → Shibuya (Platform 2)",
+              trainTimes:[],
+              ticketFees: 
+              [
+                { label: "Yamanote Line", amount: "¥720", note: "(¥160 x 4) + ¥80"},
+                { label: "Hanzomon OR Ginza Line", amount: "¥810", note: "(¥180 x 4) + ¥90" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Shibuya Scramble Square",
+                description:"",
+                stores:
+                [
+                  {name:"Shibuya Sky (entry at 14F → 45F–46F Rooftop (entry lockers for strollers/loose bags)", price:""},
+                  {name:"Nakagawa Masashichi Shoten (11F): small souvenirs & charms, signature kitchen cloths, personal & daily goods, tableware & homeware", price:""}
+                ]
+              },
+              {
+                name:"Lunch + Prayer: HALAL WAGYU BURGER & SKEWER SHIBUYA STALL",
+                description:"wagyu burger; prayer room at level 3",
+                stores:
+                [
+                  {
+                    name: "HALAL WAGYU BURGER & SKEWER SHIBUYA STALL",
+                    items:
+                    [
+                      {name:"Wagyu Burger", price:"¥1,400 (single), ¥2,100 (double), ¥2,800 (triple)"},
+                      {name:"Wagyu Cheeseburger", price:"¥1,500 (single), ¥2,300 (double), ¥3,100 (triple)"},
+                      {name:"Wagyu Skewers", price:"¥3,000"},
+                      {name:"Wagyu Steak Over Rice", price:"¥3,500"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"Shinjuku",
+            overview:"",
+            transport:
+            {
+              summary:"Fukutoshin Line: Shibuya (Platform 5/6) → Shinjuku-sanchome (Platform 4): 7mins<br><br>Oedo Line: Shinjuku-nishiguchi (Platform 2) → Kuramae (Platform 2): 20min",
+              trainTimes:[],
+              ticketFees: 
+              [
+                { label: "Fukutoshin Line", amount: "¥810", note: "(¥180 x 4) + ¥90" },
+                { label: "Oedo Line", amount: "¥1,260", note: "(¥280 x 4) + ¥140"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Sekaido Shinjuku (09:30–20:00)",
+                description:"art supply & stationery megastore",
+                stores:[]
+              },
+              {
+                name:"Isetan Shinjuku (10:00–20:00)",
+                description:"",
+                stores:
+                [
+                  {name:"5F for Living/Bedding section", price:""}
+                ]
+              },
+              {
+                name:"Beams Japan (11:00–20:00)",
+                description:"",
+                stores:
+                [
+                  {name:"B1F-1F: affordable souvenirs, local crafts, and lifestyle goods", price:""},
+                  {name:"2F-3F: Japanese clothing and collaborations", price:""}
+                ]
+              },
+              {
+                name:"BicCamera Shinjuku (10:00–22:00)",
+                description:"",
+                stores:
+                [
+                  {name:"B1F (East Exit): Seiko Watches", price:""},
+                  {name:"5F (East Exit): Home/Kitchenware (Zojirushi Flasks)", price:""},
+                  {name:"8F (East Exit): sStandard Prod"}
+                ],
+                extras:"Combine 10% tax-free (on purchases over ¥5,500 tax-included) with an online Bic Camera tourist coupon for an extra 5%–7% off (most home goods, kitchenware, and watches qualify)."
+              },
+              {
+                name:"Okadaya Shinjuku Main Store (10:30–20:30)",
+                description:"6F-11F of the Shinjuku Okadaya TF Building",
+                stores:
+                [
+                  {name:"6F-11F: fabric, sewing, and craft superstore", price:""}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 4",
+        title: "YAMANASHI (1 February - Monday)",
+        weather: "4–6°C / -4 – -7°C",
+        prayers: "Subuh ~05:20 · Syuruk ~06:46 · Zohor ~12:03 · Asar ~14:52 · Maghrib ~17:14 · Isyak ~18:36",
+        lunch: "Bawa bekal",
+        transportation: "¥22,200",
+        airbnb:
+            {
+              label: "Fujiyoshida Airbnb - BLIKIYA",
+              details:
+              {
+                address: "3 Chome-10-2 Shimoyoshida, Fujiyoshida, Yamanashi 403-0004, Japan",
+                mapUrl: "https://maps.app.goo.gl/uRyxU7TBZnxXxCMu6",
+                checkIn: "16:00",
+                checkOut: "10:00",
+                notes:
+                [
+                  "Confirmation code: HM4A8CSFBK",
+                  "<a href='https://docs.google.com/forms/d/e/1FAIpQLSdH7K91YZGV_lpXSqbiCupsKpCRnwgFHK77K0nUwn5I0BtI2g/viewform?usp=sf_link' target='_blank' rel='noopener noreferrer'>Pre-registration link</a>",
+                  "Check-in on the day will be handled in person",
+                  "Contact no.: 090-7284-2899 (Shoko)",
+                  "Wi-Fi: username / password"
+                ]
+              }
+            },
+        districts: 
+        [
+          {
+            name:"Fujikawaguchiko, Minamitsuru",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+              {
+                summary:"09:00 - ALTERNA Kuramae → Exit A6 (elevator entrance to Oedo Line side) → Toei Oedo Line, Kuramae Station<br><br>Oedo Line: Kuramae Station → Shinjuku Station (25min)<br><br>Oedo Line (underground) → follow signs for JR Shinjuku Station (South/West Exit) → use elevator up to Plaform 9 & 10 for Fuji Excursion Limited Express<br><br>10:30 - Fuji Excursion 15 Limited Express: Shinjuku (10:30) → Shimoyoshida (12:11)",
+                trainTimes:
+                [
+                  {depart: "10:30", arrive: "12:11", note: "1hr 41mins"}
+                ],
+                ticketFees: 
+                [
+                  { label: "Oedo Line", amount: "¥1,260", note: "(¥280 x 4) + ¥140" },
+                  { label: "Fuji Excursion 15 Limited Express", amount: "¥10,470", note: "[Train fare: (¥2,390 x 4) + ¥1,190];<br>[Reservation for seats (reservation no.: E67940) are bought and paid: (¥1,620 x 4) + ¥910]"},
+                  { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160"}
+                ]
+              },
+            stops:
+            [
+              {
+                name:"Fujikawaguchiko Masjid",
+                description:"Walk 1.6km for 21min OR ride the Red Line Bus which stops every 15min, ¥180 - 7min ride",
+                stores:[]
+              },
+              {
+                name:"Kawaguchiko-ohashi Bridge",
+                description:"Cross the bridge (~1km) to for a Mt. Fuji view across Lake Kawaguchi<br><br>rent a bike (regular or electric) from bike rental stores around the masjid area OR walk"
+              },
+              {
+                name:"Supermarket",
+                description:"",
+                stores:
+                [
+                  {name:"OGINO Kawaguchiko Store", price:""}
+                ]
+              },
+              {
+                name:"LAWSON",
+                description:"for the iconic LAWSON-Mt Fuji view",
+                stores:
+                [
+                  {name:"LAWSON Kawaguchiko Station"},
+                  {name:"LAWSON Lake Kawaguchi Ohashi"}
+                ]
+              }
+            ],
+            extras:
+            [
+              "JR-EAST member no.: 411665358 (password: Fatin79)"
+            ]
+          },
+          {
+            name: "Fujiyoshida",
+            overview: "independent municipality, home to Shimoyoshida, Gekkōji, Fuji-Q Highland",
+            transport: 
+            {
+              summary: "Fujikyuko Line: Kawaguchiko → Gekkōji",
+              trainTimes:
+              [
+                {depart: "16:28", arrive: "16:39", note: "11mins"},
+                {depart: "17:06", arrive: "17:16", note: "11mins"}
+              ],
+              ticketFees: 
+              [
+                  { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160"}
+              ]
+            },
+            stops: 
+            [
+              {
+                name:"Honcho Street",
+                description:"",
+                stores:
+                [
+                  {name:"Higashiura Historic Alleys: old wooden merchant architecture from Fujiyoshida's 1000-year silk-weaving history", price:""},
+                  {name:"Nishiura Historic Alleys: atmospheric 1950s lantern-lit alleys for evening stroll", price:""}
+                ]
+              },
+              {
+                name:"Supermarket",
+                description:"",
+                stores:
+                [
+                  {name:"OGINO Fujiyoshida (16min 1.2km from Airbnb)", price:""}
+                ]
+              }
+            ]
+          }
+        ],
+      },
+      {
+        day: "Day 5",
+        title: "YAMANASHI (2 February - Tuesday)",
+        weather: "4–6°C / -4 – -7°C",
+        prayers: "Subuh ~05:17 · Syuruk ~06:39 · Zohor ~11:59 · Asar ~14:51 · Maghrib ~17:19 · Isyak ~18:35",
+        lunch: "Kedai Nenek / Momoya Tea House / <s>IDATEN BETTEI Honten</s>",
+        transportation: "¥15,130",
+        airbnb:
+            {
+              label: "Fujiyoshida Airbnb - BLIKIYA"
+            },
+        districts: 
+        [
+          {
+            name:"Fujikawaguchiko, Minamitsuru",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+            {
+              summary:"Fujikyuko Line: Gekkōji → Kawaguchiko<br>Green Line: Kawaguchiko Station → Nenba Minshuku",
+              trainTimes:
+              [
+                {depart: "09:10", arrive: "09:47", note: "Green Line Bus (37mins)"},
+                {depart: "09:40", arrive: "10:17", note: "Green Line Bus (37mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160"},
+                { label: "Green Line Bus", amount: "¥6,750", note: "(¥1,500 x 4) + ¥750"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Lake Saiko (西湖)",
+                description:"",
+                stores:
+                [
+                  {name:"Saiko Nenba-hama: a spot at the lake's western end overlooking Mt. Fuji"},
+                  {
+                    name:"Saiko Iyashi-no-Sato Nenba (09:30–16:30)",
+                    items:
+                    [
+                      {name:"a mixture between open air museum and craft village, built in the style of a traditional village with thatched roof farmhouses.", price:""}
+                    ]
+                  },
+                  {
+                    name:"Kedai Nenek (10:30–16:30)",
+                    items:
+                    [
+                      {name:"Chicken karaage", price:"~¥600"},
+                      {name:"Sweet potato fries", price:"~¥300"}
+                    ]
+                  },
+                  {
+                    name:"Momoya Tea House (11:00–15:00)",
+                    items:
+                    [
+                      {name:"Beef Yakiniku & Rice", price:"¥1,500"},
+                      {name:"Chicken Hamburg & Rice", price:"¥1,500"},
+                      {name:"Beef Curry & Rice", price:"¥1,200"},
+                      {name:"Beef Ramen/Udon", price:"¥1,200"}
+                    ]
+                  }
+                ],
+                extras:"Dkt Omoideya Souvenir Store in Saiko Iyashi-sato-no-nenba, ada jual Kinseiken Shingen Mochi (try tengok ingredients)"
+              },
+              {
+                name:"Prayer at Fujikawaguchiko Masjid",
+                description:"Green Line: Saiko Iyashi-sato-no-nenba → Kawaguchiko Herb Hall",
+                stores:[]
+              },
+              {
+                name:"<s>IDATEN BETTEI Honten</s>",
+                description:"Authentic Japanese cuisine near Kawaguchiko Station (350m), with prayer room available",
+                stores:
+                [
+                  {
+                    name:"Ala carte menu",
+                    items:
+                    [
+                      {name:"Miso ramen with chicken broth", price:"¥2,200"},
+                      {name:"Rice with tofu skin (yuba)", price:"¥1,650"},
+                      {name:"Rice with miso soup", price:"¥770"},
+                      {name:"Wagyu beef sushi", price:"¥1,980"},
+                      {name:"Japanese steamed egg pudding with shrimp & mushroom", price:"¥825"},
+                      {name:"Fuji-no-sake salmon tempura", price:"¥1,100"}
+                    ],
+                  }
+                ],    
+                images:
+                [
+                  {
+                    src:"images/IDATENBETTEI.1.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/IDATENBETTEI.2.jpg",
+                    caption:"",
+                  },
+                  {
+                    src:"images/IDATENBETTEI.3.jpg",
+                    caption:"",
+                  },
+                  {
+                    src:"images/IDATENBETTEI.4.jpg",
+                    caption:""
+                  },
+                  {
+                    src:"images/IDATENBETTEI.5.jpg",
+                    caption:""
+                  }
+                ], 
+                extras: [""]
+              },
+            ]
+          },
+          {
+           name:"Oshino",
+            overview:"a town/municipality covering Kawaguchi-ko, Sai-ko, and Shoji-ko within Minamitsuru rural district",
+            transport:
+            {
+              summary:"Kawaguchiko Station-Zendana-Gotemba Station: Kawaguchiko Station → Oshinohakkai<br>OR<br>Fujikko-go(Loop Shuttle): Kawaguchiko Station → Oshinohakkai)",
+              trainTimes:
+              [
+                {depart: "12:45", arrive: "13:14", note: "Fujikko-go (Loop Shuttle (Right)) 29mins"},
+                {depart: "13:00", arrive: "13:23", note: "Kawaguchiko Station-Zendana-Gotemba Station 23mins"},
+                {depart: "13:45", arrive: "14:14", note: "Fujikko-go (Loop Shuttle (Left)) 29mins"}
+              ],
+              ticketFees: 
+              [
+                { label: "Fujikko-go(Loop Shuttle)", amount: "¥2,790", note: "(¥620 x 4) + ¥310" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Oshino Hakkai",
+                description:"A set of eight ponds in Oshino, fed by snow melt from the slopes of nearby Mt. Fuji that filters down the mountain through porous layers of lava for over 80 years, resulting in very clear spring water",
+                stores:
+                [
+                  {
+                    name:"Mugwort mochi",
+                    items:
+                    [
+                      {name:"", price:"¥150–¥250"}
+                    ]
+                  }                
+                ]
+              }
+            ] 
+          }
+        ]  
+      },
+      {
+        day: "Day 6",
+        title: "KYOTO (3 February - Wednesday)",
+        weather: "8–10°C / 1–2°C",
+        prayers: "Subuh ~05:28 · Syuruk ~06:54 · Zohor ~12:11 · Asar ~15:05 · Maghrib ~17:28 · Isyak ~18:49",
+        lunch: "Bawa bekal",
+        transportation: "¥62,640",
+        airbnb:
+            {
+              label: "Kyoto Airbnb - 樂 池之內町 梅 (Raku Ike-no-uchi-cho Ume)",
+              details:
+              {
+                address: "93-5 Nishikujo Ikenouchicho, Minami Ward, Kyoto, 601-8416, Japan",
+                mapUrl: "https://maps.app.goo.gl/xQNqsuE7yi25KmnG7",
+                checkIn: "16:00",
+                checkOut: "11:00",
+                notes:
+                [
+                  "Confirmation code: HM4A8CSFBK",
+                  "<a href='enter link here' target='_blank' rel='noopener noreferrer'>Pre-registration link</a>",
+                  "Check-in information will be sent 2 days before stay",
+                  "Wi-Fi: username / password"
+                ]
+              }
+            },
+        districts: 
+        [  
+          {
+            name:"Kyoto",
+            overview:"Kyoto Prefecture (京都府, Kyōto-fu) is part of the Kansai Region, extending to the Sea of Japan coast in the north. The prefectural capital is Kyoto City, which used to serve as the national capital for more than one thousand years, and today offers more historical and traditional attractions than any other Japanese city.",
+            transport:
+            {
+              summary:"Fujikyuko Line: Gekkōji → Kawaguchiko (11mins)<br>Fujikyu Express Highway Bus (Mishima Liner): Kawaguchiko Station → Mishima Station North Exit<br>JR Tokaido Shinkansen (Hikari): Mishima Station → Kyoto Station",
+              trainTimes:
+              [
+                {depart: "09:20", arrive: "10:50", note: "Mishima Liner Bus (1hr 30mins)"},
+                {depart: "11:46", arrive: "13:43", note: "Shinkansen (1 hr 57 mins)"},
+                {depart: "13:46", arrive: "15:43", note: "Shinkansen (1hr 57mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Fujikyuko Line", amount: "¥1,400", note: "(¥310 x 4) + ¥160" },
+                { label: "Fujikyu Express Highway Bus (Mishima Liner)", amount: "¥11,250", note: "(¥2,500 x 4) + ¥1250"},
+                { label: "JR Tokaido Shinkansen (Hikari)", amount: "¥49,990", note: "(¥11,110 x 4) + ¥5,550; belum masuk seat"}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Luggage Storage: Airbnb",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"Shosei-en Garden",
+                description:"",
+                stores:[]
+              },
+              {
+                name:"Kyoto Station",
+                description:"Kyoto's futuristic railway station building constructed on the 1,200th anniversary of the capital's foundation in Kyoto and opened to the public in 1997",
+                stores:
+                [
+                  {
+                    name:"JR Kyoto ISETAN Department Store (10:00–20:00)",
+                    description:"JR Kyoto Isetan department store occupies ten stories in the western portion of the station building.<br>Goods on sale include clothing, accessories, food, local souvenirs and stationery",
+                    items:
+                    [
+                      {name:"Traditional Crafts & Towels (8F / 10F): featuring a dedicated Imabari towel section alongside Kyoto ceramics, lacquerware, and chopsticks", price:""},
+                      {name:"Stationery & Characters (10F): houses a curated stationery corner & occasional pop-up character shops", price:""},
+                      {name:"Aerial Walkway / Skyway (10F): a free, covered glass tunnel suspended 45m above the central concourse with panoramic views of Kyoto Tower and the northern mountains", price:""},
+                      {name:"Food & Souvenir Hall @ depachika (B1F & B2F): fruit & fresh produce (B2F), Uji Matcha & Loose Leaf Japanese Teas", price:""}
+                    ]
+                  },
+                  {
+                    name:"Porta Underground Shopping Mall (10:00–20:00)",
+                    description:"Kyoto Station extends underground into the Porta shopping mall. There are roughly 100 shops and restaurants, as well as access to the Karasuma Subway Line.",
+                    items:
+                    []
+                  }
+                ]
+              },
+              {
+                name:"Supermarket",
+                description:"Market Garden KOHYO AEON MALL KYOTO Store",
+                items:[]
+              },
+              {
+                name:"Toji Temple (東寺, Tōji, East)",
+                description:"One of Kyoto's many UNESCO World Heritage sites.<br>Site of Japan's tallest wooden pagoda, Toji's five-storied pagoda stands at 57m tall, and has become a symbol of both the temple and Kyoto as it can be seen from many places across the city.",
+                items:[]
+              }
+            ]
+          }
+        ]   
+      },
+      {
+        day: "Day 7",
+        title: "KYOTO (4 February - Thursday)",
+        weather: "8–10°C / 0–1°C",
+        prayers: "Subuh ~05:29 · Syuruk ~06:53 · Zohor ~12:14 · Asar ~15:07 · Maghrib ~17:29 · Isyak ~18:51",
+        lunch: "Halal Ramen Honolu Premier, Gion",
+        transportation: "",
+        airbnb:
+            {
+              label: "Kyoto Airbnb - 樂 池之內町 梅 (Raku Ike-no-uchi-cho Ume)"
+            },
+        districts:
+        [
+          {
+            name:"South Kyoto (Fushimi Inari)",
+            overview:"",
+            transport:
+            {
+              summary:"Nara Line: Kyoto → Inari",
+              trainTimes:
+              [
+                {depart: "07:15", arrive: "07:21", note: "6mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Nara Line", amount: "¥675", note: "(¥150 x 4) + ¥75" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Fushimi Inari Taisha",
+                description:"Famous for its thousands of vermilion torii gates",
+                stores:
+                [
+                  {
+                    name:"Senbon Torii",
+                    items:
+                    [
+                      {name:"At the very back of the shrine's main grounds is the entrance to the torii gate-covered hiking trail, which starts with two dense, parallel rows of gates called Senbon Torii (thousands of torii gates). The torii gates along the entire trail are donations by individuals and companies", price:""}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"East Kyoto (Higashiyama Ward)",
+            overview:"Kiyomizu-dera and the surrounding Gion area",
+            transport:
+            {
+              summary:"Keihan Line: Fushimi Inari → Kiyomizu-Gojō",
+              trainTimes:
+              [
+                {depart: "08:33", arrive: "08:39", note:"7mins"}
+              ],
+              ticketFees: 
+              [
+                { label: "Keihan Line", amount: "¥1,080", note: "(¥240 x 4) + ¥120" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Ishikawa Pottery Studio",
+                description:"self-service pottery store",
+                stores:
+                []
+              },
+              {
+                name:"Chawanzaka: Teapot Lane",
+                description:"",
+                stores:
+                []
+              },
+              {
+                name:"Kiyomizu-dera (06:00–18:00)",
+                description:"best known for its wooden stage that juts out from its main hall, 13 meters above the hillside. The stage affords nice views of the numerous cherry and maple trees below that erupt in a sea of color in spring and fall, as well as of the city of Kyoto in the distance. The main hall, which together with the stage was built without the use of nails.<br>Other structures on the spacious temple grounds include the Okunoin Hall, which resembles the main hall on a smaller scale and has also a stage, providing an excellent view of the Kiyomizu-dera and the vermilion three-storied pagoda.",
+                stores:
+                [
+                  {
+                    name:"Admission ticket",
+                    items:
+                    [
+                      {name:"Adult", price:"¥500"},
+                      {name:"Children", price:"¥200"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/from-the-stage-of-okunoin-hall.jpg",
+                    caption:"View from the stage of Okunoin Hall"
+                  }
+                ]
+              },
+              {
+                name:"Preserved Historic Streets of the Higashiyama Ward",
+                description:"From the Kiyomizu-dera, passing through the Sannenzaka/Ninenzaka Street/Stairs, to the Yasaka Pagoda, the last remnant of Hokanji Temple",
+                stores:
+                [
+                  {
+                    name:"Sannenzaka/Ninenzaka Streets",
+                    items:[]
+                  },
+                  {
+                    name:"Yasaka Pagoda, Hokanji Temple",
+                    items:[]
+                  }
+                ]
+              },
+              {
+                name:"Gion",
+                description:"Kyoto's most famous geisha district, located around Shijo Avenue between Yasaka Shrine in the east and the Kamo River in the west. It is filled with traditional wooden machiya merchant houses serving as shops, restaurants and ochaya (teahouses), where geiko (Kyoto dialect for geisha) and maiko (geiko apprentices) entertain.",
+                stores:
+                [
+                  {
+                    name:"Hanami-koji Street",
+                    items:
+                    [
+                      {name:"A nice (and expensive) place to dine, the street and its side alleys are lined with preserved machiya houses many of which now function as restaurants, serving Kyoto-style kaiseki ryori (Japanese haute cuisine) and other types of local and international meals, interspersed with a number of ochaya (teahouses)", price:""}
+                    ]
+                  },
+                  {
+                    name:"Shirakawa area",
+                    items:
+                    [
+                      {name:"Starting from the Tatsumi Bridge and runs along Shirakawa Canal, lined by willow tress, restaurants, and ochayas",price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"Halal Ramen Honolu Premier, Gion (11:30–15:00; 19:00–21:30)",
+                stores:
+                [
+                  {
+                    name:"Menu",
+                    items:
+                    [
+                      {name:"Spicy Fried Chicken Ramen", price:"¥2,590"},
+                      {name:"Special Rich Chicken Flavor Ramen", price:"¥2,290"},
+                      {name:"Spicy Special Rich Flavor Ramen", price:"¥2,590"},
+                      {name:"Spicy Wagyu BBQ Ramen", price:"¥2,790"},
+                      {name:"Rich Chicken Flavor Ramen", price:"¥1,690"},
+                      {name:"Spicy Ramen", price:"¥1,990"},
+                      {name:"Fried Chicken Ramen", price:"¥2,290"},
+                      {name:"Wagyu BBQ Ramen", price:"¥2,490"},
+                      {name:"Kid's Ramen", price:"¥600"},
+                      {name:"Mini Wagyu Rice 50g", price:"¥1,590"},
+                      {name:"Mitarashi Dumplings (3pcs)", price:"¥440"}
+                    ]
+
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/honolu-ramen.1.jpg",
+                    caption:"Menu"
+                  },
+                  {
+                    src:"images/honolu-ramen.2.jpg",
+                    caption:"Menu"
+                  }
+                ]
+              },
+              {
+                name:"Snacks & Drinks",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"GOKAGO",
+                    items:
+                    [
+                      {name:"Uji Matcha Latte + Matcha Ice Cream", price:"¥700 + ¥350"}
+                    ]
+                  },
+                  {
+                    name:"Mochi Mochi",
+                    items:
+                    [
+                      {name:"Mochi pounding experience + 1 mochi", price:"¥2,000"}
+                    ]
+                  },
+                  {
+                    name:"MACCHA HOUSE",
+                    items:
+                    [
+                      {name:"Tiramisu", price:"¥900"},
+                      {name:"Uji Matcha / Matcha Strawberry Tiramisu + drink set", price:"¥1,350"}
+                    ]
+                  }
+                ],
+                images:
+                    [
+                      {
+                        src:"images/gokago-menu.jpg",
+                        caption:"GOKAGO menu"
+                      },
+                      {
+                        src:"images/mochi-mochi.jpg",
+                        caption:"Mochi Mochi menu"
+                      },
+                      {
+                        src:"images/maccha-house.jpg",
+                        caption:"MACCHA HOUSE menu"
+                      }
+                    ]
+              }
+            ]
+          },
+          {
+            name:"Central Kyoto",
+            overview:"",
+            transport:
+            {
+              summary:"Option 1:<br>Karasuma Line: Marutamachi → Kyoto (7mins)<br><br>Option 2:<br>  i) Nishiki Market → Kyoto Station: walk for ~31mins (2.2km)<br>OR<br>ii) Nishiki Market West Entrance → Shijō Station via Exit 1 →<br>Karasuma Line: Shijō Station (Platform 1) → Kyoto Station (Platform 1): 3mins",
+              trainTimes:[],
+              ticketFees: 
+              [
+                { label: "Karasuma Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kyoto National Garden @ Kyoto Imperial Park (09:00–16:00)",
+                description:"",
+                stores:
+                [
+                  {
+                    name:"Kyoto Imperial Palace",
+                    items:
+                    [
+                      {name:"The Imperial Family’s residence until 1868<br><br>p/s: The Shishinden (main hall) is currently under renovations", price:""}
+                    ]
+                  },
+                  {
+                    name:"Kyoto Sento Imperial Palace",
+                    items:
+                    [
+                      {name:"A secondary palace built as the retirement palace for retired emperors", price:""}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Nishiki Market",
+                description:"A narrow, five block long shopping street lined by more than one hundred shops and restaurants. Known as Kyoto's Kitchen, this lively retail market specializes in all things food related, like fresh seafood, produce, knives and cookware, and is a great place to find seasonal foods and Kyoto specialties, such as Japanese sweets, pickles, dried seafood and sushi.",
+                stores:
+                [
+                  {
+                    name:"Ochanoko Saisai, Sakaimachi Street",
+                    items:
+                    [
+                      {name:"A Kyo condiment specialty store offering ready-mades and custom blends of a wide variety of chili products, including furikake, shichimi, and spicy snacks, with many available for sampling. They also carries Kyoto's famous Kyo Rayu furikake (toasted sesame seeds, garlic,chili oil, and crispy Kujo green onions).", price:""}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/ochanoko-saisai.jpg",
+                    caption:"Ochanoko Saisai store"
+                  },
+                  {
+                    src:"images/ochanoko-saisai-map.jpg",
+                    caption:"Nishiki Market Map showing the location of Ochanoko Saisai"
+                  }
+                ]
+              },
+              {
+                name:"Kyoto Station",
+                description:"Kyoto's futuristic railway station building constructed on the 1,200th anniversary of the capital's foundation in Kyoto and opened to the public in 1997",
+                stores:
+                [
+                  {
+                    name:"JR Kyoto ISETAN Department Store (10:00–20:00)",
+                    description:"JR Kyoto Isetan department store occupies ten stories in the western portion of the station building.<br>Goods on sale include clothing, accessories, food, local souvenirs and stationery",
+                    items:
+                    [
+                      {name:"Traditional Crafts & Towels (8F / 10F): featuring a dedicated Imabari towel section alongside Kyoto ceramics, lacquerware, and chopsticks", price:""},
+                      {name:"Stationery & Characters (10F): houses a curated stationery corner & occasional pop-up character shops", price:""},
+                      {name:"Aerial Walkway / Skyway (10F): a free, covered glass tunnel suspended 45m above the central concourse with panoramic views of Kyoto Tower and the northern mountains", price:""},
+                      {name:"Food & Souvenir Hall @ depachika (B1F & B2F): fruit & fresh produce (B2F), Uji Matcha & Loose Leaf Japanese Teas", price:""}
+                    ]
+                  },
+                  {
+                    name:"Porta Underground Shopping Mall (10:00–20:00)",
+                    description:"Kyoto Station extends underground into the Porta shopping mall. There are roughly 100 shops and restaurants, as well as access to the Karasuma Subway Line.",
+                    items:
+                    []
+                  }
+                ]
+              },
+            ]
+          }
+        ],
+        extras:"In season fruits: strawberries, mikan (mandarins), dekopons, and apples"
+      },
+      {
+        day: "Day 8",
+        title: "KYOTO / OSAKA (5 February - Friday)",
+        weather: "8–10°C / 1–3°C",
+        prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:11 · Asar ~15:07 · Maghrib ~17:31 · Isyak ~18:52",
+        lunch: "GYUMON Kyoto",
+        transportation: "",
+        airbnb:
+            {
+              label: "Osaka Airbnb - WANIWA RESIDENCE kuromon",
+              details:
+              {
+                address: "2-chome-14-29 Nipponbashi, Chuo Ward, Osaka 542-0073",
+                mapUrl: "https://maps.app.goo.gl/mn7cQ6JF5FaS4tuV8",
+                checkIn: "16:00",
+                checkOut: "11:00",
+                notes:
+                [
+                  "<a href=' https://selfcheckin.smartorder.ai/p81558390/Home/0K91E206' target='_blank' rel='noopener noreferrer'>Registration Link</a>",
+                  "Confirmation no: 0K91E206",
+                  "Access code: HMSDRYCYXH",
+                  "Check-in instructions:<br>1. Register.<br>2. On the day, log in to the system to receive: room no, key/access code, and check-in insructions.<br>3. Take a group photo of all guests staying at the property inside the room & email it to: 2573048892@qq.com",
+                  "Contact no.: +81 06-6643-3335",
+                  "Wi-Fi: username / password"
+                ]
+              }
+            },
+        districts:
+        [
+          {
+            name:"Shiga Prefecture",
+            overview:"Harie village",
+            transport:
+            {
+              summary:"Kosei Line: Kyoto → Shin-Asahi<br>Kosei Line: Shin-Asahi → Kyoto",
+              trainTimes:
+              [
+                {depart: "08:19", arrive: "09:05", note: "To Shin-Asahi (46mins)"},
+                {depart: "08:47", arrive: "09:30", note: "To Shin-Asahi (46mins)"},
+                {depart: "12:14", arrive: "12:58", note: "From Shin-Asahi (44mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Kosei Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Shinasahicho Harie",
+                description:"a quiet residential village on the west side of Lake Biwa, famous as Shozu no Sato (Village of Pure Water) for its spring-fed kabata household water channels",
+                stores:
+                [
+                  {
+                    name:"Local Kabata Tour (cash-only)",
+                    items:
+                    [
+                      {name:"Adult", price:"¥1,500"},
+                      {name:"Child", price:"¥500"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name:"Kyoto",
+            overview:"Lunch + Prayer before taking the train to Osaka",
+            transport:
+            {
+              summary:"",
+              trainTimes:
+              [
+                {depart: ", arrive: ", note:""}
+              ],
+              ticketFees: 
+              [
+                { label: "Kosei Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Luggage storage",
+                description:"At Kyoto Station",
+                stores:
+                [
+                  {
+                    name:"near Hachigo-nishiji Exit (?)",
+                    items:
+                    [
+                      {name:"Large locker", price:"¥"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"GYUMON Kyoto",
+                stores:
+                [
+                  {
+                    name:"Menu",
+                    items:
+                    [
+                      {name:"Giant Crispy Karaage Ramen", price:"¥2,690"},
+                      {name:"Wagyu Ramen (Shoulder)", price:"¥3,110"},
+                      {name:"Egg & Nori Wagyu Ramen (Shoulder)", price:"¥3,690"},
+                      {name:"All Toppings Wagyu Ramen (Shoulder)", price:"¥3,930"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/GYUMON-kyoto.jpg",
+                    caption:""
+                  },
+                ]
+              }
+            ]
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Karasuma Line", amount: "", note: "" },
+                { label: "Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line", amount: "", note: ""}
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
+                stores:
+                [
+                  {
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
+                  }
+                ]
+              }
+            ],
+          },
+          {
+            name:"Kyoto",
+            overview:"Lunch + Prayer before taking the train to Osaka",
+            transport:
+            {
+              summary:"",
+              trainTimes:
+              [
+                {depart: ", arrive: ", note:""}
+              ],
+              ticketFees: 
+              [
+                { label: "", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Luggage storage",
+                description:"At Kyoto Station",
+                stores:
+                [
+                  {
+                    name:"near Hachigo-nishiji Exit (?)",
+                    items:
+                    [
+                      {name:"Large locker", price:"¥"}
+                    ]
+                  }
+                ]
+              },
+              {
+                name:"Lunch + Prayer",
+                description:"GYUMON Kyoto",
+                stores:
+                [
+                  {
+                    name:"Menu",
+                    items:
+                    [
+                      {name:"Giant Crispy Karaage Ramen", price:"¥2,690"},
+                      {name:"Wagyu Ramen (Shoulder)", price:"¥3,110"},
+                      {name:"Egg & Nori Wagyu Ramen (Shoulder)", price:"¥3,690"},
+                      {name:"All Toppings Wagyu Ramen (Shoulder)", price:"¥3,930"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/GYUMON-kyoto.jpg",
+                    caption:""
+                  },
+                ]
+              }
+            ]
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Karasuma Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
+                stores:
+                [
+                  {
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
+                  }
+                ]
+              }
+            ],
+          },
+          {
+            name:"Osaka",
+            overview:"",
+            transport:
+            {
+              summary:"Karasuma Line: Kyoto Station → Shijō Station<br><br>Shijō Station → Karasuma Station: follow the signs for North Ticket Gate (~3min walk)<br><br>Hankyu-Kyoto/Hankyu-Senri/Sakaisuji Line: Karasuma Station → Awaji Station → Tengachaya → Nippombashi (stay in the same vehicle throughout the journey)",
+              trainTimes:
+              [
+                {depart: "", arrive: "", note:"just for reference dulu"},
+                {depart: "14:20", arrive: "14:23", note:"Karasuma Line (3mins)"},
+                {depart: "14:35", arrive: "14:38", note:"Karasuma Line (3mins)"},
+                {depart: "14:42", arrive: "15:33", note:"Hankyu Line (~52mins)"},
+                {depart: "14:52", arrive: "15:43", note:"Hankyu Line (~52mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Karasuma Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Kuromon Market (09:00–17:00)",
+                description:"4 mins from Airbnb",
+                stores:[]
+              },
+              {
+                name:"Dotonbori",
+                description:"night stroll",
+                stores:[]
+              },
+              {
+                name:"Halal Sushi Osaka TEMAKISUSHI YOSAKURA Namba Osaka hand roll (10:30-14:00; 18:00-22:00)",
+                description:"Halal Temaki Sushi as night snack?",
+                stores:
+                [
+                  {
+                    name:"Temaki Sushi",
+                    items:
+                    [
+                      {name:"Seafood Omakase", price:"¥1,900"},
+                      {name:"Wagyu Omakase", price:"¥1,500"},
+                      {name:"Spicy Tune", price:"¥1,300"},
+                      {name:"Salmon Avocado", price:"¥1,700"},
+                      {name:"Yosakura Omakase", price:"¥2,900"},
+                      {name:"Japanese Unagi Onigiri", price:"¥1,400"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/temaki-sushi.jpg",
+                    caption:"Temaki Sushi"
+                  },
+                  {
+                    src:"images/unagi-onigiri.jpg",
+                    caption:"Unagi Onigiri"
+                  }
+                ]
+              }
+            ],
+          }
+        ],
+      },
+      {
+        day: "Day 9",
+        title: "OSAKA (6 February - Saturday)",
+        weather: "9–10°C / 2–3°C",
+        prayers: "Subuh ~05:27 · Syuruk ~06:52 · Zohor ~12:12 · Asar ~15:09 · Maghrib ~17:32 · Isyak ~18:52",
+        lunch: "Best Halal Ramen Marhaba!",
+        transportation: "",
+        airbnb:
+            {
+              label: "Osaka Airbnb - WANIWA RESIDENCE kuromon"
+            },
+        districts: 
+        [
+          {
+            name:"Osaka",
+            overview:"Japan's second largest metropolitan area after Tokyo. It has been the economic powerhouse of the Kansai Region for many centuries. Osaka was formerly known as Naniwa. Before the Nara Period, when the capital used to be moved with the reign of each new emperor, Naniwa was once Japan's capital city, the first one ever known.",
+            transport:
+            {
+              summary:"1. Airbnb → Osaka Castle:<br>   Sakaisuji Line: Nippombashi (Platform 2) → Sakaisuji Hommachi (Platform 2): 3mins<br>   Chuo Line: Sakaisuji Hommachi (Platform 1) → Tanimachi 4-chome (Platform 1): 2min<br><br>2. Osaka Castle → Tsutenkaku/Shinsekai: Osaka Loop Line: Ōsakajōkōen (Platform 2) → Shin-Imamiya (Platform 3/4): 15min",
+              trainTimes:
+              [
+                {depart: "08:11", arrive: "08:14", note: "Sakaisuji Line (3mins)"},
+                {depart: "08:17", arrive: "08:19", note: "Chuo Line (2mins)"},
+                {depart: "09:58", arrive: "10:14", note: "Osaka Loop Line (16mins)"}
+              ],
+              ticketFees: 
+              [
+                { label: "Sakaisuji Line", amount: "", note: "" }
+              ]
+            },
+            stops:
+            [
+              {
+                name:"Osaka Castle (大阪城, Ōsakajō)",
+                description:"On the former site of the Ishiyama Honganji Temple, which had been destroyed by Oda Nobunage 13 years earlier, the Osaka Castle was began its construction in 1583 with the intention of becoming the center of a new, unified Japan under Toyotomi Hideyoshi rule. It was, then, destroyed in 1615, a few years after Hideyoshi's death.<br>In the 1620s, the castle was rebuilt by Tokugawa Hidetada, but its main castle tower was struck by lightning in 1665 and burnt down.<br>It was not until 1931 that the present ferro-concrete reconstruction of the castle tower was built. During the war it miraculously survived the city-wide air raids. Major repair works gave the castle new glamor in 1997.<br>The castle tower is now entirely modern on the inside and even features an elevator for easier accessibility. It houses an informative museum about the castle's history and Toyotomi Hideyoshi.",
+                stores:
+                [
+                  {
+                    name:"Japanese Garden",
+                    items:
+                    [
+                      {name:"Photo spot of Osaka Castle", price:""}
+                    ]
+                  },
+                  {
+                    name:"Plum Groove",
+                    items:
+                    [
+                      {name:"Estimated to be a peak time for plum blossom", price:""}
+                    ]
+                  },
+                  {
+                    name:"Gokuraku-bashi Bridge",
+                    items:
+                    [
+                      {name:"Another spot to photograph Osaka Castle", price:""}
+                    ]
+                  }
+                ],
+                extras:"Peak plum blossom season"
+              },
+              {
+                name:"Shinsekai (新世界) / Tsutenkaku Tower",
+                description:"Shinsekai (新世界, lit. New World) is a district in Osaka that was developed before the war and then neglected in the decades afterwards. At the district's center stands Tsutenkaku Tower, the nostalgia-evoking symbol of Shinsekai. The area was developed into its current layout following the success of the 1903 National Industrial Exposition, which brought over five million people to the neighborhood. Shortly after the expo closed its doors, work began to improve and update Shinsekai.",
+                stores:[]
+              },
+              {
+                name:"Prayer → Lunch",
+                description:"Balik Airbnb utk solat → Lunch",
+                stores:
+                [
+                  {
+                    name:"Best Halal Ramen Marhaba! (11:00–22:30)",
+                    items:
+                    [
+                      {name:"Wagyu Ramen", price:"¥2480"},
+                      {name:"Roast Chicken Ramen", price:"¥1680"},
+                      {name:"Triple Wagyu Chicken Paitan Ramen", price:"¥2880"},
+                      {name:"ZANMAI (beef tongue) Ramen", price:"¥4880"},
+                      {name:"Creme brulee",price:"¥500"}
+                    ]
+                  }
+                ],
+                images:
+                [
+                  {
+                    src:"images/marhaba.jpg",
+                    caption:"Menu"
+                  }
+                ]
+              },
+              {
+                name:"Minami (Namba)",
+                description:"Minami (ミナミ, South) is the southern downtown of Osaka. It is the city's most famous entertainment district and offers abundant dining and shopping choices.",
+                stores:
+                [
+                  {
+                    name:"Kuromon Market (黒門市場, Kuromon Ichiba) (09:00–17:00)",
+                    items:
+                    [
+                      {name:"A covered public market that stretches around 600 meters parallel to Sakaisujidori Street in the Minami area of Osaka. The market has about 150 shops that predominantly sell fish, meat and produce, with other shops also purveying traditional sweets and low priced clothes and homeware. The market dates back to the Edo Period, and today makes for an atmospheric place to stroll around and try street foods.<br><br>p/s: kalau sempat/nak singgah: lepas solat/before lunch", price:""}
+                    ]
+                  },
+                  {
+                    name:"Shinsaibashi-suji Shopping Arcade (11:00–20:00)",
+                    items:
+                    [
+                      {name:"Shinsaibashi Shopping Arcade and the surrounding Shinsaibashi area is Osaka's premier shopping center. Approximately 600 m long, this area is unique as it combines chain retail stores and trendy boutiques with expensive department stores and top designer fashion labels.", price:""}
+                    ]
+                  },
+                  {
+                    name:"Dotonbori",
+                    items:
+                    [
+                      {name:"One of Osaka's most popular tourist destinations, this street runs parallel to the Dotonbori canal. It is a popular shopping and entertainment district and also known as a food destination. At night it is lit by hundreds of neon lights and mechanized signs, including the famous Glico Running Man and Kani Doraku crab.",price:""}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // === APP STATE ===
+    let currentDayIdx = 0;
+    let selectedDistrictIdx = null;
+    let selectedStopIdx = null;
+    let districtTab = "overview";
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = tripData.map((d, i) => `
+        <button class="tab ${i === currentDayIdx ? "active" : ""}" onclick="selectDay(${i})">
+          ${d.day}
+        </button>
+      `).join("");
+    }
+
+    function selectDay(idx) {
+      currentDayIdx = idx;
+      selectedDistrictIdx = null;
+      selectedStopIdx = null;
+      districtTab = "overview";
+      render();
+    }
+
+    function selectDistrict(idx) {
+      selectedDistrictIdx = idx;
+      selectedStopIdx = null;
+      districtTab = "overview";
+      render();
+    }
+
+    function selectStop(idx) {
+      selectedStopIdx = idx;
+      render();
+    }
+
+    function goBack() {
+      if (selectedStopIdx !== null) selectedStopIdx = null;
+      else if (selectedDistrictIdx !== null) selectedDistrictIdx = null;
+      render();
+    }
+
+    function openLightbox(src, alt) {
+      const box = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      img.src = src;
+      img.alt = alt || "Expanded map";
+      box.classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      const box = document.getElementById("lightbox");
+      if (event.target === box || event.target.classList.contains("lightbox-close")) {
+        box.classList.remove("open");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    });
+
+    function render() 
+    {
+      renderTabs();
+      const el = document.getElementById("content");
+      const day = tripData[currentDayIdx];
+      if (!el || !day) return;
+
+      // Level 3: Stop -> Stores -> Items
+      if (selectedDistrictIdx !== null && selectedStopIdx !== null) {
+        const dist = day.districts[selectedDistrictIdx];
+        const stop = dist.stops[selectedStopIdx];
+        el.innerHTML = `
+          <button class="back-btn" onclick="goBack()">← Back to ${dist.name}</button>
+          <h2>${stop.name}</h2>
+          <div class="info-box" style="margin-top:8px;">${stop.description}</div>
+          <div class="section-title">Stores / What to Buy</div>
+          ${(stop.stores || []).length ? (stop.stores || []).map(s =>`
+            <div class="card card-static">
+              <h3>${s.name}</h3>
+              ${(s.items || []).map(it => `
+                <div class="item-row">
+                  <span>${it.name}</span>
+                  <span class="price">${it.price}</span>
+                </div>
+              `).join("")}
+            </div>
+          `).join("") : `<div class="info-box">No store recommendations added yet.</div>`}
+         
+          <div class="section-title">Map / Photo</div>
+          ${(stop.images || (stop.mapImage ? [{ src: stop.mapImage, caption: stop.mapCaption }] : [])).map(img => `
+            <div class="map-card">
+              <img
+                src="${img.src}"
+                alt="${stop.name} photo"
+                style="cursor:zoom-in;"
+                onclick="openLightbox('${img.src}', '${stop.name} photo')"
+            />
+              ${img.caption ? `<div class="map-caption"style="text-align:left;">${img.caption}</div>` : ""}
+            </div>
+          `).join("") || `<div class="info-box">No photo added yet.</div>`}          `;
+        return;
+      }
+
+// Level 2: District -> Overview box, Transit (+ Train Times), Stops, Map, Notes
+      if (selectedDistrictIdx !== null) 
+      {
+        const dist = day.districts[selectedDistrictIdx];
+        const transport = dist.transport || { summary: dist.howToGetThere || "", trainTimes: [] };
+        const notesList = dist.notes || dist.extras || [];
+
+        const isKyoto = currentDayIdx === 5 && dist.name === "Kyoto";
+        const isCentralKyoto = currentDayIdx === 6 && dist.name === "Central Kyoto";
+        
+        const stopsHtml = (dist.stops || []).length
+          ? (dist.stops || []).map
+          ((stop, i) => 
+            {
+              let optionHeader = "";
+              
+              if (isKyoto && i === 1) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:8px 0 6px;">
+                    <strong>Option 1:</strong> 
+                      Take a stroll through Shosei-en Garden
+                  </div>
+                 `;
+              } else if (isKyoto && i === 2) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    <strong>Option 2:</strong> 
+                      Explore the department stores within Kyoto Station
+                  </div>
+                `;
+              } else if (isKyoto && i === 3) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    <strong>Then,</strong> 
+                      Stop by the supermarket to grab some groceries and fresh seafoods
+                  </div>
+                `;
+              } else if (isKyoto && i === 4) {
+                optionHeader = `
+                  <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                    A quick evening stroll, perhaps?
+                  </div>
+                `;
+              } else if (isCentralKyoto) {
+                if (i === 0) {
+                  optionHeader = `
+                    <div style="font-size:13px; color:#6b7280; margin:8px 0 6px;">
+                      <strong>Option 1:</strong> 
+                        Take a stroll inside the Kyoto Imperial Park and take a train to Kyoto Station
+                    </div>
+                  `;
+                } else if (i === 1) {
+                    optionHeader = `
+                      <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                        <strong>Option 2:</strong> 
+                          Explore Nishiki Market and walk to Kyoto Station, with an option of stopping by the Shōseien Garden along the way
+                      </div>
+                    `;
+                } else if (i === 2) {
+                    optionHeader = `
+                      <div style="font-size:13px; color:#6b7280; margin:14px 0 6px;">
+                        <strong>End the day at:</strong> 
+                      </div>
+                    `;
+                }
+              }
+
+            return `
+              ${optionHeader}
+              <div class="card" onclick="selectStop(${i})">
+                <div>
+                  <h3>${stop.name}</h3>
+                  <p>${(stop.stores || []).length} store rec(s)</p>
+                </div>
+                <span class="arrow">›</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-box">No stops added yet.</div>`;
+
+        el.innerHTML = `
+          <button class="back-btn" onclick="goBack()">← Back to ${day.title}</button>
+          <h2 style="margin-bottom:10px;">${dist.name}</h2>
+
+          ${dist.overview ? `<div class="info-box">${dist.overview}</div>` : ""}
+
+          <div class="section-title">How to Get There</div>
+          <div class="subtabs">
+            <button class="subtab ${districtTab === "overview" ? "active" : ""}" onclick="districtTab='overview'; render();">
+              Station/Platform
+            </button>
+            <button class="subtab ${districtTab === "times" ? "active" : ""}" onclick="districtTab='times'; render();">
+              Train Schedule (${(transport.trainTimes || []).length})
+            </button>
+            <button class="subtab ${districtTab === "fees" ? "active" : ""}" onclick="districtTab='fees'; render();">
+              Ticket Fee (${(transport.ticketFees || []).length})
+            </button>
+          </div>
+
+          ${districtTab === "times" ? `
+            <div class="card card-static">
+              ${(transport.trainTimes || []).length ? (transport.trainTimes || []).map(t => `
+                <div class="time-row">
+                  <div>
+                    <div class="time-pair">${t.depart} → ${t.arrive}</div>
+                    ${t.note ? `<div class="time-note">${t.note}</div>` : ""}
+                  </div>
+                </div>
+              `).join("") : `<div class="info-box">No train times added yet.</div>`}
+            </div>
+          ` : districtTab === "fees" ? `
+            <div class="card card-static">
+              ${(transport.ticketFees || []).length ? (transport.ticketFees || []).map(f => `
+                <div class="item-row">
+                  <div>
+                    <div><strong>${f.label}</strong></div>
+                    ${f.note ? `<div class="time-note">${f.note}</div>` : ""}
+                  </div>
+                  <span class="price">${f.amount}</span>
+                </div>
+              `).join("") : `<div class="info-box">No ticket fees added yet.</div>`}
+            </div>
+          ` : `
+            <div class="info-box">${transport.summary || "Add transit notes here."}</div>
+          `}
+
+          <div class="section-title">Map</div>
+          ${stopsHtml}
+          ${dist.mapImage ? `
+            <div class="map-card">
+              <img
+                src="${dist.mapImage}"
+                alt="${dist.name} map"
+                style="cursor:zoom-in;"
+                onclick="openLightbox('${dist.mapImage}', '${dist.name} map')"
+                onerror="this.closest('.map-card').innerHTML='<p style=&quot;font-size:13px;color:#64748b;padding:6px;&quot;>Image not found: ${dist.mapImage}</p>';"
+            />
+              ${dist.mapCaption ? `<div class="map-caption">${dist.mapCaption}</div>` : ""}
+            </div>
+          ` : `<div class="info-box">No map screenshot added yet.</div>`}
+
+          <div class="section-title">Notes</div>
+          ${notesList.length ? `
+            <div class="info-box">${notesList.map(x => `• ${x}`).join("<br>")}</div>
+          ` : `<div class="info-box">No notes added yet.</div>`}
+        `;
+        return;
+      }
+
+      // Level 1: Day Overview
+        const renderDistrictCard = (dist, i) => `
+          <div class="card" onclick="selectDistrict(${i})">
+            <div>
+              <h3>${dist.name}</h3>
+              <p>${(dist.stops || []).length} stop(s) · Tap to explore</p>
+            </div>
+            <span class="arrow">›</span>
+          </div>
+        `;
+
+        let districtsHtml = "";
+
+        if (currentDayIdx === 1) {
+        districtsHtml = 
+        `
+          <div class="section-title" style="margin-top:16px;">OPTION 1</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Done with Kappabashi yesterday? Go to Ginza first, then finish the evening with a short visit to Asakusa.
+          </div>
+          ${[0, 1].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 2</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Want a second round at Kappabashi? Go to Asakusa first, then Ginza at noon (it stays open till ~21:00).
+          </div>
+          ${[2, 3].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+        `;
+      } else if (currentDayIdx === 7) {
+        districtsHtml = 
+        `
+          <div class="section-title" style="margin-top:16px;">OPTION 1</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Explore the quiet residential village famous for its spring-fed household water channels.
+          </div>
+          ${[0, 1, 2].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 2</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Stay and explore more of Kyoto before continuing your journey to Osaka.
+          </div>
+          ${[3, 4].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+
+          <div class="section-title" style="margin-top:16px;">OPTION 3</div>
+          <div style="font-size:13px; color:#6b7280; margin:-4px 0 10px;">
+            Head early and enjoy an extra day in Osaka
+          </div>
+          ${[5].filter(i => day.districts[i]).map(i => renderDistrictCard(day.districts[i], i)).join("")}
+        `;
+      } else {
+        districtsHtml = 
+        `
+          <div class="section-title">Neighborhoods / Districts</div>
+          ${(day.districts || []).map((dist, i) => renderDistrictCard(dist, i)).join("")}
+        `;
+      } 
+
+      const airbnb = day.airbnb || null;
+      const airbnbDetailsHtml = airbnb && airbnb.details ? `
+        <details class="card card-static" style="margin-bottom:14px; padding:12px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:14px; color:#c91f37; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+            <span>Airbnb: Check-in Details (${airbnb.label || "Tap to view"})</span>
+            <span class="arrow">▾</span>
+          </summary>
+          <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #e2e8f0; font-size:13px; line-height:1.5; color:#334155;">
+            ${airbnb.details.address ? `
+              <div><strong>Address:</strong> ${airbnb.details.address}
+                ${airbnb.details.mapUrl ? ` (<a href="${airbnb.details.mapUrl}" target="_blank" rel="noopener noreferrer">Map</a>)` : ""}
+              </div>
+            ` : ""}
+            ${airbnb.details.checkIn || airbnb.details.checkOut ? `
+              <div><strong>Check-in / Out:</strong> ${airbnb.details.checkIn || "—"} / ${airbnb.details.checkOut || "—"}</div>
+            ` : ""}
+            ${(airbnb.details.notes || []).length ? `
+              <div style="margin-top:6px;">${airbnb.details.notes.map(n => `• ${n}`).join("<br>")}</div>
+            ` : ""}
+          </div>
+        </details>
+      ` : "";
+
+        el.innerHTML = `
+          <h2 style="margin-bottom:10px;">${day.title}</h2>
+          <div class="info-box">
+            <div><strong>Weather:</strong> ${day.weather}</div>
+            <div><strong>Prayer Times:</strong> ${day.prayers}</div>
+            <div><strong>Lunch:</strong> ${day.lunch}</div>
+            <div><strong>Transportation:</strong> ${day.transportation || "-"}</div>
+            ${airbnb && airbnb.label && !airbnb.details ? `<div><strong>Airbnb:</strong> ${airbnb.label}</div>` : ""}
+          </div>
+          ${airbnbDetailsHtml}
+          ${districtsHtml}
+        `;
+    }
+      render();
+        </script>
+        <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+          <button class="lightbox-close" type="button" aria-label="Close map" onclick="closeLightbox(event)">×</button>
+          <img id="lightbox-img" src="" alt="Expanded map" />
+        </div>
+        </body>
+        </html> 
